@@ -3,6 +3,7 @@ export * from "./build-number";
 export * from "./chalk";
 export * from "./changelog";
 export * from "./configuration";
+export * from "./crypto";
 export * from "./dates";
 export * from "./formatters";
 export * from "./module-interop";

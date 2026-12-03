@@ -15,6 +15,25 @@
         "typescript": "^7.0.2",
       },
     },
+    "packages/cf-workers": {
+      "name": "@padosoft/cf-workers",
+      "version": "0.0.0",
+      "dependencies": {
+        "@padosoft/logger": "workspace:^",
+        "@padosoft/utilities": "workspace:^",
+        "isbot": "^5.2.5",
+      },
+      "devDependencies": {
+        "@padosoft/config": "workspace:^",
+        "zod": "^4.4.3",
+      },
+      "peerDependencies": {
+        "zod": "^4.4.3",
+      },
+      "optionalPeers": [
+        "zod",
+      ],
+    },
     "packages/cli": {
       "name": "@padosoft/cli",
       "version": "1.7.0",
@@ -562,6 +581,8 @@
 
     "@oxc-project/types": ["@oxc-project/types@0.159.0", "", {}, "sha512-QWjWhxheluOJ82kDHNyps00UvRpQCtI34B5A/SzpgQycUD/79FuvT4I0aQIfE/bdPwKmX4QPftnywFBH6FxJhQ=="],
 
+    "@padosoft/cf-workers": ["@padosoft/cf-workers@workspace:packages/cf-workers"],
+
     "@padosoft/cli": ["@padosoft/cli@workspace:packages/cli"],
 
     "@padosoft/config": ["@padosoft/config@workspace:packages/config"],
@@ -987,6 +1008,8 @@
     "is-number": ["is-number@7.0.0", "", {}, "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng=="],
 
     "is-wsl": ["is-wsl@2.2.0", "", { "dependencies": { "is-docker": "^2.0.0" } }, "sha512-fKzAra0rGJUUBwGBgNkHZuToZcn+TtXHpeCgmkMJMMYx1sQDYaCSyjJBSCa2nH1DGm7s3n1oBnohoVTBaN7Lww=="],
+
+    "isbot": ["isbot@5.2.5", "", {}, "sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA=="],
 
     "isexe": ["isexe@2.0.0", "", {}, "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw=="],
 

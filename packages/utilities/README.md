@@ -10,6 +10,23 @@ npm install @padosoft/utilities
 npm install zod
 ```
 
+## Hashing and secrets
+
+```ts
+import {
+	constantTimeEqual,
+	sha256Hex,
+	toHex,
+} from "@padosoft/utilities/lib/crypto";
+
+constantTimeEqual(provided, secret); // no early exit; input over 256 characters is unequal
+await sha256Hex("abc");
+```
+
+## Objects, statistics and dates
+
+`isObject`, `removeKeys` (at every depth), `getRandomEl`, `average` and `standardDeviation` come from `@padosoft/utilities/lib/utils`; `dateAfterHours` from `@padosoft/utilities/lib/dates`.
+
 ## Query helpers
 
 Framework-agnostic utilities for React Query (and any compatible hook library).
