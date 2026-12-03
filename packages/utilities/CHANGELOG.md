@@ -1,5 +1,11 @@
 # @padosoft/utilities
 
+## 1.15.0
+
+### Minor Changes
+
+- [#86](https://github.com/padosoft/ts-support/pull/86) [`f7346c1`](https://github.com/padosoft/ts-support/commit/f7346c19532c036d23b5d52ebf77b926fcbb15be) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `singleFlight` (`lib/promise`), `toError` (`lib/errors`), `startObservation` (`lib/observe`), `parseVersion` and `compareVersions` (`lib/version`), `parseGitCommit` (`lib/git-commit`) and the Node-only `git.getCommit()` (`lib/git`).
+
 ## 1.14.0
 
 ### Minor Changes
