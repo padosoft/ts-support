@@ -243,6 +243,7 @@ These modules import `node:*` builtins, so they are **not** re-exported from the
 |---|---|
 | `@padosoft/utilities/lib/process` | `run` (sync, never throws), `runOrThrow`, `runCommand` (inherited stdio), `spawnProcess`, `toShellCommand`, `WINDOWS_SHELL` |
 | `@padosoft/utilities/lib/git` | `remoteTagExists`, `createAnnotatedTag`, `pushTag` |
+| `@padosoft/utilities/lib/build-commit` | `resolveGitCommit({ cwd })`: the commit of a build, from `EAS_BUILD_GIT_COMMIT_HASH`, `GITHUB_SHA` or the local git (`-dirty` with uncommitted changes); never throws |
 | `@padosoft/utilities/lib/github` | `githubReleaseExists`, `createGithubRelease` (via an authenticated `gh`) |
 | `@padosoft/utilities/lib/npm` | `getTaggedVersion(pkg, tag)` |
 | `@padosoft/utilities/lib/workspace` | `readWorkspacePackages(root)`: direct subdirs with a named, versioned `package.json` |
@@ -280,6 +281,22 @@ withDefaults.parse({});
 // → { theme: "light", debug: <still required>, retries: 3 }
 ```
 
+## Errors, observers and versions
+
+All safe in every runtime.
+
+| Import | Exports |
+|---|---|
+| `@padosoft/utilities/lib/errors` | `toError(value)`: anything thrown, as an `Error` |
+| `@padosoft/utilities/lib/observe` | `startObservation(observer, ...args)`: starts an observed operation and returns the function that ends it; whatever the observer throws is dropped |
+| `@padosoft/utilities/lib/version` | `parseVersion(version)`, `compareVersions(a, b)` (`-1`, `0`, `1`, or `undefined` when unreadable) |
+| `@padosoft/utilities/lib/git-commit` | `parseGitCommit(value)`: the value when it is a build commit |
+
+```ts
+const finish = startObservation(observer, "download");
+return finish(await download());
+```
+
 ## Promise utilities
 
 ```ts
@@ -292,6 +309,13 @@ Splits a `Promise.allSettled` result array into `fulfilled` values and `rejected
 const results = await Promise.allSettled([fetchUser(1), fetchUser(2), fetchUser(3)]);
 const { fulfilled, rejected } = inspectSettledPromiseResults(results);
 // fulfilled: User[]   rejected: unknown[]
+```
+
+`singleFlight(fn)` makes calls made during a run share it:
+
+```ts
+const refresh = singleFlight(fetchToken);
+await Promise.all([refresh(), refresh()]); // one fetch
 ```
 
 `mapLimit(items, limit, fn)` maps with at most `limit` calls in flight, keeping input order:

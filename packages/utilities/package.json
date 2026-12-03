@@ -26,6 +26,10 @@
 			"default": "./dist/lib/async-semaphore.mjs",
 			"types": "./dist/lib/async-semaphore.d.mts"
 		},
+		"./lib/build-commit": {
+			"default": "./dist/lib/build-commit.mjs",
+			"types": "./dist/lib/build-commit.d.mts"
+		},
 		"./lib/build-number": {
 			"default": "./dist/lib/build-number.mjs",
 			"types": "./dist/lib/build-number.d.mts"
@@ -50,6 +54,10 @@
 			"default": "./dist/lib/dates.mjs",
 			"types": "./dist/lib/dates.d.mts"
 		},
+		"./lib/errors": {
+			"default": "./dist/lib/errors.mjs",
+			"types": "./dist/lib/errors.d.mts"
+		},
 		"./lib/formatters": {
 			"default": "./dist/lib/formatters.mjs",
 			"types": "./dist/lib/formatters.d.mts"
@@ -57,6 +65,10 @@
 		"./lib/git": {
 			"default": "./dist/lib/git.mjs",
 			"types": "./dist/lib/git.d.mts"
+		},
+		"./lib/git-commit": {
+			"default": "./dist/lib/git-commit.mjs",
+			"types": "./dist/lib/git-commit.d.mts"
 		},
 		"./lib/github": {
 			"default": "./dist/lib/github.mjs",
@@ -73,6 +85,10 @@
 		"./lib/npm": {
 			"default": "./dist/lib/npm.mjs",
 			"types": "./dist/lib/npm.d.mts"
+		},
+		"./lib/observe": {
+			"default": "./dist/lib/observe.mjs",
+			"types": "./dist/lib/observe.d.mts"
 		},
 		"./lib/process": {
 			"default": "./dist/lib/process.mjs",
@@ -101,6 +117,10 @@
 		"./lib/utils": {
 			"default": "./dist/lib/utils.mjs",
 			"types": "./dist/lib/utils.d.mts"
+		},
+		"./lib/version": {
+			"default": "./dist/lib/version.mjs",
+			"types": "./dist/lib/version.d.mts"
 		},
 		"./lib/workspace": {
 			"default": "./dist/lib/workspace.mjs",
