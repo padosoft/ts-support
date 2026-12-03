@@ -26,10 +26,6 @@
 			"default": "./dist/lib/async-semaphore.mjs",
 			"types": "./dist/lib/async-semaphore.d.mts"
 		},
-		"./lib/build-commit": {
-			"default": "./dist/lib/build-commit.mjs",
-			"types": "./dist/lib/build-commit.d.mts"
-		},
 		"./lib/build-number": {
 			"default": "./dist/lib/build-number.mjs",
 			"types": "./dist/lib/build-number.d.mts"

@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { resolveGitCommit } from "../../src/lib/build-commit";
+import { git } from "../../src/lib/git";
+import { parseGitCommit } from "../../src/lib/git-commit";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 const OTHER = "fedcba9876543210fedcba9876543210fedcba98";
@@ -24,10 +25,10 @@ const fakeGit =
 		return response;
 	};
 
-describe("resolveGitCommit", () => {
+describe("git.getCommit", () => {
 	test("the build service variable wins", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: { EAS_BUILD_GIT_COMMIT_HASH: SHA, GITHUB_SHA: OTHER },
 				runGit: never,
@@ -37,7 +38,7 @@ describe("resolveGitCommit", () => {
 
 	test("falls back to the CI variable, normalised, skipping a value that is no SHA", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {
 					EAS_BUILD_GIT_COMMIT_HASH: "not-a-sha",
@@ -50,7 +51,7 @@ describe("resolveGitCommit", () => {
 
 	test("reads HEAD locally", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {},
 				runGit: fakeGit({ head: SHA, status: "" }),
@@ -60,7 +61,7 @@ describe("resolveGitCommit", () => {
 
 	test("marks uncommitted changes", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {},
 				runGit: fakeGit({ head: SHA, status: " M src/a.ts" }),
@@ -70,7 +71,7 @@ describe("resolveGitCommit", () => {
 
 	test("keeps the commit when only the status fails", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {},
 				runGit: fakeGit({ head: SHA, status: new Error("index.lock") }),
@@ -80,14 +81,14 @@ describe("resolveGitCommit", () => {
 
 	test("gives nothing without a repository or with unreadable output", () => {
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {},
 				runGit: fakeGit({ head: new Error("not a git repository") }),
 			}),
 		).toBeUndefined();
 		expect(
-			resolveGitCommit({
+			git.getCommit({
 				cwd: ".",
 				env: {},
 				runGit: fakeGit({ head: "garbage" }),
@@ -99,7 +100,7 @@ describe("resolveGitCommit", () => {
 		const before = process.env["EAS_BUILD_GIT_COMMIT_HASH"];
 		process.env["EAS_BUILD_GIT_COMMIT_HASH"] = SHA;
 		try {
-			expect(resolveGitCommit({ cwd: ".", runGit: never })).toBe(SHA);
+			expect(git.getCommit({ cwd: ".", runGit: never })).toBe(SHA);
 		} finally {
 			if (before === undefined) {
 				delete process.env["EAS_BUILD_GIT_COMMIT_HASH"];
@@ -112,9 +113,25 @@ describe("resolveGitCommit", () => {
 	test("never throws with the real git outside a repository", () => {
 		const folder = mkdtempSync(join(tmpdir(), "no-repo-"));
 		try {
-			expect(resolveGitCommit({ cwd: folder, env: {} })).toBeUndefined();
+			expect(git.getCommit({ cwd: folder, env: {} })).toBeUndefined();
 		} finally {
 			rmSync(folder, { recursive: true, force: true });
 		}
+	});
+
+	test("asks about the folder of the process by default", () => {
+		const folders: string[] = [];
+		git.getCommit({
+			env: {},
+			runGit: (_, cwd) => {
+				folders.push(cwd);
+				return SHA;
+			},
+		});
+		expect(folders[0]).toBe(process.cwd());
+	});
+
+	test("needs no options", () => {
+		expect(parseGitCommit(git.getCommit())).toBeDefined();
 	});
 });

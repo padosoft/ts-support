@@ -242,8 +242,7 @@ These modules import `node:*` builtins, so they are **not** re-exported from the
 | Import | Exports |
 |---|---|
 | `@padosoft/utilities/lib/process` | `run` (sync, never throws), `runOrThrow`, `runCommand` (inherited stdio), `spawnProcess`, `toShellCommand`, `WINDOWS_SHELL` |
-| `@padosoft/utilities/lib/git` | `remoteTagExists`, `createAnnotatedTag`, `pushTag` |
-| `@padosoft/utilities/lib/build-commit` | `resolveGitCommit({ cwd })`: the commit of a build, from `EAS_BUILD_GIT_COMMIT_HASH`, `GITHUB_SHA` or the local git (`-dirty` with uncommitted changes); never throws |
+| `@padosoft/utilities/lib/git` | `remoteTagExists`, `createAnnotatedTag`, `pushTag`; `git.getCommit()`: the commit of a build, from `EAS_BUILD_GIT_COMMIT_HASH`, `GITHUB_SHA` or the local git (`-dirty` with uncommitted changes), never throws |
 | `@padosoft/utilities/lib/github` | `githubReleaseExists`, `createGithubRelease` (via an authenticated `gh`) |
 | `@padosoft/utilities/lib/npm` | `getTaggedVersion(pkg, tag)` |
 | `@padosoft/utilities/lib/workspace` | `readWorkspacePackages(root)`: direct subdirs with a named, versioned `package.json` |
