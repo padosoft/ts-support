@@ -17,7 +17,7 @@
     },
     "packages/cf-workers": {
       "name": "@padosoft/cf-workers",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@padosoft/logger": "workspace:^",
         "@padosoft/utilities": "workspace:^",
@@ -111,7 +111,7 @@
     },
     "packages/utilities": {
       "name": "@padosoft/utilities",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "devDependencies": {
         "@padosoft/config": "workspace:^",
       },
