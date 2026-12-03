@@ -5,3 +5,4 @@ export * from "./cache";
 export * from "./client-ip";
 export * from "./headers";
 export * from "./kv-swr";
+export * from "./query";

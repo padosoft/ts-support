@@ -1,6 +1,6 @@
 {
 	"name": "@padosoft/cf-workers",
-	"description": "Small helpers for Cloudflare Workers: tokens, client IP, headers, background work, cache rules, bot signals, stale-while-revalidate over KV and configuration vars",
+	"description": "Small helpers for Cloudflare Workers: tokens, client IP, headers, background work, cache rules, bot signals, stale-while-revalidate over KV, configuration vars and query string rules",
 	"keywords": [
 		"cloudflare",
 		"workers",
@@ -80,6 +80,10 @@
 		"./kv-swr": {
 			"default": "./dist/kv-swr.mjs",
 			"types": "./dist/kv-swr.d.mts"
+		},
+		"./query": {
+			"default": "./dist/query.mjs",
+			"types": "./dist/query.d.mts"
 		},
 		"./package.json": "./package.json"
 	}

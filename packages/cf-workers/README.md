@@ -34,6 +34,69 @@ const apps = readVar(readApps, env.APPS) ?? [];
 - Keep the bundle small: import functions from `zod/mini`. `{ z }` from `zod` brings in the whole library.
 - `zod/mini` only says "Invalid input" until the app loads a locale: `config(en())`, with `config` from `zod/mini` and `en` from `zod/locales`. It changes `zod` globally, so the package leaves it to the app.
 
+## Query strings: `@padosoft/cf-workers/query`
+
+Rules are plain data, keyed by parameter name.
+
+```ts
+import {
+	checkQuery,
+	type QueryRules,
+	sanitizeQuery,
+} from "@padosoft/cf-workers/query";
+
+const rules = {
+	page: { type: "integer", min: 1, max: 100 },
+	sort: { type: "string", max: 30 },
+	ids: { type: "integer", forms: ["list"] },
+	filter: { type: "integer", min: 1, forms: ["map", "dot"] },
+} satisfies QueryRules;
+
+export default {
+	fetch(request: Request): Response {
+		const url = new URL(request.url);
+
+		const problems = checkQuery(url.searchParams, rules);
+		// [{ key: "page", reason: "above 100" }]
+		if (problems.length > 0) {
+			return Response.json({ problems }, { status: 400 });
+		}
+
+		url.search = sanitizeQuery(url.searchParams, rules, {
+			keep: ["country"],
+		}).toString();
+		return new Response(url.search);
+	},
+};
+```
+
+| Type      | Accepts                        | `min`, `max` bound |
+| --------- | ------------------------------ | ------------------ |
+| `integer` | digits, a safe integer         | the number         |
+| `decimal` | digits, with at most one point | the number         |
+| `string`  | anything                       | the length         |
+| `boolean` | `true`, `false`, `1`, `0`      |                    |
+| `array`   | a value in square brackets     |                    |
+
+| Form              | Keys                                 | Checked                         |
+| ----------------- | ------------------------------------ | ------------------------------- |
+| `plain` (default) | `name`                               | the value                       |
+| `list`            | `name[]`, `name[0]`                  | the value                       |
+| `map`             | `name[k]`, `name[k][]`, `name[k][0]` | `k` and the value               |
+| `dot`             | `name.k.v`                           | `k`, `v`; the value must be `v` |
+
+- `checkQuery` ignores undeclared names. An empty value is not checked, but its
+  key is. A declared name in a form its rule does not allow is a problem.
+- `sanitizeQuery` keeps declared names in an allowed form, plus the names in
+  `keep`. It does not look at values. It removes a declared name in a wrong
+  form, so check before sanitizing when such a request should be refused.
+- A key that fits both `list` and `map`, like `name[0]`, counts as `list`.
+- Numbers are unsigned and there is no implicit minimum.
+- With `comma: true` a `decimal` also takes a comma, as in `12,5`. The query
+  is passed on unchanged: whatever reads it must understand the comma.
+- A problem names the parameter and the reason, never the value. The name comes
+  from the request: treat it as untrusted when logging or echoing it.
+
 ## Tokens: `@padosoft/cf-workers/auth`
 
 ```ts
