@@ -62,3 +62,26 @@ export type First<T extends readonly unknown[]> = T extends [
 ]
 	? First
 	: never;
+
+export type NestedObject<O> = Record<string, O>;
+
+/** `T` without the keys `K`, at every depth. */
+export type WithoutKeys<T, K extends PropertyKey> = T extends
+	| ((...args: never[]) => unknown)
+	| Date
+	| RegExp
+	| ReadonlyMap<unknown, unknown>
+	| ReadonlySet<unknown>
+	? T
+	: T extends readonly unknown[]
+		? { [I in keyof T]: WithoutKeys<T[I], K> }
+		: T extends object
+			? { [P in keyof T as P extends K ? never : P]: WithoutKeys<T[P], K> }
+			: T;
+
+/** Every key of `O`, at every depth. */
+export type AllKeys<O> = O extends object
+	? {
+			[K in keyof O]: K | (O[K] extends object ? AllKeys<O[K]> : never);
+		}[keyof O]
+	: never;

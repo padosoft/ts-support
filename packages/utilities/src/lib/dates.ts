@@ -24,3 +24,7 @@ export const formatTimeLeft = (date?: Date | null | undefined): string => {
 	if (m > 0) return `${m}m ${s}s`;
 	return `${s}s`;
 };
+
+/** `from` plus the given elapsed hours, whatever a DST change does to the clock. */
+export const dateAfterHours = (hours: number, from: Date = new Date()): Date =>
+	new Date(from.getTime() + hours * 3_600_000);
