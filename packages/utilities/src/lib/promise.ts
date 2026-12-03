@@ -52,3 +52,21 @@ export const mapLimit = async <T, R>(
 	);
 	return results;
 };
+
+/**
+ * Wraps an async function so that calls made while one is running share its
+ * promise instead of starting another. The shared run keeps the arguments of the
+ * call that started it.
+ */
+export const singleFlight = <A extends unknown[], R>(
+	fn: (...args: A) => Promise<R>,
+): ((...args: A) => Promise<R>) => {
+	let pending: Promise<R> | undefined;
+	const clear = (): void => {
+		pending = undefined;
+	};
+	return (...args) => {
+		pending ??= fn(...args).finally(clear);
+		return pending;
+	};
+};
