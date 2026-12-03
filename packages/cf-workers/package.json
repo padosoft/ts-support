@@ -1,0 +1,86 @@
+{
+	"name": "@padosoft/cf-workers",
+	"description": "Small helpers for Cloudflare Workers: tokens, client IP, headers, background work, cache rules, bot signals, stale-while-revalidate over KV and configuration vars",
+	"keywords": [
+		"cloudflare",
+		"workers",
+		"kv",
+		"stale-while-revalidate",
+		"cache",
+		"typescript",
+		"padosoft"
+	],
+	"version": "0.0.0",
+	"type": "module",
+	"types": "./dist/index.d.mts",
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"repository": {
+		"url": "git+https://github.com/padosoft/ts-support.git"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"ts:check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@padosoft/logger": "workspace:^",
+		"@padosoft/utilities": "workspace:^",
+		"isbot": "^5.2.5"
+	},
+	"devDependencies": {
+		"@padosoft/config": "workspace:^",
+		"zod": "^4.4.3"
+	},
+	"peerDependencies": {
+		"zod": "^4.4.3"
+	},
+	"peerDependenciesMeta": {
+		"zod": {
+			"optional": true
+		}
+	},
+	"exports": {
+		".": {
+			"default": "./dist/index.mjs",
+			"types": "./dist/index.d.mts"
+		},
+		"./auth": {
+			"default": "./dist/auth.mjs",
+			"types": "./dist/auth.d.mts"
+		},
+		"./background": {
+			"default": "./dist/background.mjs",
+			"types": "./dist/background.d.mts"
+		},
+		"./bot": {
+			"default": "./dist/bot.mjs",
+			"types": "./dist/bot.d.mts"
+		},
+		"./cache": {
+			"default": "./dist/cache.mjs",
+			"types": "./dist/cache.d.mts"
+		},
+		"./client-ip": {
+			"default": "./dist/client-ip.mjs",
+			"types": "./dist/client-ip.d.mts"
+		},
+		"./config": {
+			"default": "./dist/config.mjs",
+			"types": "./dist/config.d.mts"
+		},
+		"./headers": {
+			"default": "./dist/headers.mjs",
+			"types": "./dist/headers.d.mts"
+		},
+		"./kv-swr": {
+			"default": "./dist/kv-swr.mjs",
+			"types": "./dist/kv-swr.d.mts"
+		},
+		"./package.json": "./package.json"
+	}
+}

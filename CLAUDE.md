@@ -41,6 +41,7 @@ Non usare `as any`. Le uniche eccezioni approvate sono cast strutturali esplicit
 | `packages/openapi-client` | `OpenApiClient<Paths>` wrapper per openapi-fetch |
 | `packages/zod-to-openapi-client` | Conversione zod-to-openapi route collections in Paths types |
 | `packages/logger` | Logger con adattatori (Expo, OTel, ecc.) |
+| `packages/cf-workers` | Helper per Cloudflare Workers (token, IP, cache, bot, SWR su KV, config), senza dipendenze da framework |
 | `packages/config` | Configurazioni condivise (tsdown, typescript, biome) |
 
 ---
