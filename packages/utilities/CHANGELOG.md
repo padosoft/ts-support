@@ -1,5 +1,11 @@
 # @padosoft/utilities
 
+## 1.14.0
+
+### Minor Changes
+
+- [#84](https://github.com/padosoft/ts-support/pull/84) [`42396b6`](https://github.com/padosoft/ts-support/commit/42396b69a4de9513abb9b2a300c169e62e29d313) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `lib/crypto` (`constantTimeEqual`, `sha256Hex`, `toHex`), `isObject`, `removeKeys`, `getRandomEl`, `average` and `standardDeviation` in `lib/utils`, `dateAfterHours` in `lib/dates`, and the `NestedObject`, `WithoutKeys` and `AllKeys` types.
+
 ## 1.13.0
 
 ### Minor Changes
