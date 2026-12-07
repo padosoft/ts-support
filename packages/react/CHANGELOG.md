@@ -1,5 +1,11 @@
 # @padosoft/react
 
+## 1.3.1
+
+### Patch Changes
+
+- [#88](https://github.com/padosoft/ts-support/pull/88) [`ce9de76`](https://github.com/padosoft/ts-support/commit/ce9de760596ef8d89a2669828da703b5c89b16ec) Thanks [@47PADO47](https://github.com/47PADO47)! - `genericMemo` now keeps the wrapped component's generic call signature instead of collapsing type parameters through `ComponentProps`, so invariant props such as react-hook-form `Control<T>` type-check at call sites.
+
 ## 1.3.0
 
 ### Minor Changes
