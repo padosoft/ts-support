@@ -21,7 +21,7 @@
     },
     "packages/cf-workers": {
       "name": "@padosoft/cf-workers",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@padosoft/logger": "workspace:^",
         "@padosoft/utilities": "workspace:^",
@@ -40,7 +40,7 @@
     },
     "packages/cli": {
       "name": "@padosoft/cli",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "bin": {
         "padosoft": "./dist/index.mjs",
       },
@@ -58,7 +58,7 @@
     },
     "packages/config": {
       "name": "@padosoft/config",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "dependencies": {
         "unplugin": "^3.8.0",
       },
@@ -88,7 +88,7 @@
     },
     "packages/openapi-client": {
       "name": "@padosoft/openapi-client",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "dependencies": {
         "@padosoft/utilities": "^1.15.0",
         "openapi-fetch": "^0.17.0",
@@ -100,7 +100,7 @@
     },
     "packages/react": {
       "name": "@padosoft/react",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "dependencies": {
         "@padosoft/utilities": "workspace:^",
       },
@@ -125,7 +125,7 @@
     },
     "packages/zod-to-openapi-client": {
       "name": "@padosoft/zod-to-openapi-client",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "devDependencies": {
         "@asteasolutions/zod-to-openapi": "^9.3.0",
         "@padosoft/config": "workspace:^",

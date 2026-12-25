@@ -1,5 +1,11 @@
 # @padosoft/openapi-client
 
+## 1.1.4
+
+### Patch Changes
+
+- [#90](https://github.com/padosoft/ts-support/pull/90) [`055a9c4`](https://github.com/padosoft/ts-support/commit/055a9c4888e6cd61b9c46b28bf909710b2c60aea) Thanks [@47PADO47](https://github.com/47PADO47)! - Upgrade dependencies to their latest versions, and fix request body types with `@asteasolutions/zod-to-openapi` 9.
+
 ## 1.1.3
 
 ### Patch Changes
