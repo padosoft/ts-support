@@ -11,7 +11,12 @@ interface RequestBodyContent<Body extends ZodRequestBody> {
 		// for the caller (the server applies the default when they are omitted).
 		"application/json": NonNullable<
 			ConvertMaybeZod<
-				NonNullable<NonNullable<Body["content"]>["application/json"]>["schema"],
+				// zod-to-openapi >=9 also allows a `ReferenceObject` here, which has no schema.
+				NonNullable<Body["content"]>["application/json"] extends {
+					schema?: infer Schema;
+				}
+					? Schema
+					: never,
 				"input"
 			>
 		>;

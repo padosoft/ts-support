@@ -30,7 +30,7 @@
 		"@padosoft/config": "workspace:^"
 	},
 	"dependencies": {
-		"@padosoft/utilities": "^1.9.1",
+		"@padosoft/utilities": "^1.15.0",
 		"openapi-fetch": "^0.17.0",
 		"openapi-typescript-helpers": "^0.1.0"
 	},

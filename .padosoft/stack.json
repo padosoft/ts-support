@@ -1,0 +1,6 @@
+{
+	"$schema": "../packages/cli/schema/stack-manifest.json",
+	"stacks": ["ts-library"],
+	"choices": { "lint": "biome", "validation": "zod" },
+	"applied": ["ts-base/2026.12-bun-only"]
+}
