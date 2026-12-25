@@ -238,6 +238,7 @@ Pushing a tag is what releases an app: the release workflows (EAS workflows) lis
 padosoft release tag [patch|minor|major] [--preview] [--apps a,b] [--apps-dir apps] [--dry-run]
 padosoft release check-tag <tag> [--prod-branch main] [--preview-branch <name>] [--apps-dir apps] [--app <name>]
 padosoft release apps [--tag-format auto|version|name] [--dry-run] [--apps-dir apps]
+padosoft release ota-signing <enabled|check-key> [--certificate certs/ota-signing.pem]
 ```
 
 #### `release tag`
@@ -277,6 +278,20 @@ apps=shop,admin
 
 ```bash
 padosoft release check-tag "$TAG" --preview-branch develop >> "$GITHUB_OUTPUT"
+```
+
+#### `release ota-signing`
+
+The [EAS Update code signing](https://docs.expo.dev/eas-update/code-signing/) steps of a release workflow, run from the app folder. The app config side is `@padosoft/expo/ota-signing`.
+
+- `enabled` prints `true` when the app has its public certificate, `false` otherwise.
+- `check-key` fails unless `OTA_SIGNING_PRIVATE_KEY` is the path of a private key file (an EAS secret file). It never prints the key.
+
+```yaml
+- id: ota_signing
+  run: enabled="$(bunx --no-install padosoft release ota-signing enabled)" && set-output enabled "$enabled"
+# in the signed update job, with params.private_key_path: $OTA_SIGNING_PRIVATE_KEY
+- run: bunx --no-install padosoft release ota-signing check-key
 ```
 
 #### `release apps`

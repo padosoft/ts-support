@@ -15,6 +15,7 @@ import { initTsdown } from "./commands/init-tsdown";
 import { newPackage } from "./commands/new-package";
 import { releaseApps } from "./commands/release-apps";
 import { releaseCheckTag } from "./commands/release-check-tag";
+import { releaseOtaSigning } from "./commands/release-ota-signing";
 import { releaseTag } from "./commands/release-tag";
 import {
 	stackContext,
@@ -304,6 +305,19 @@ cli
 	.example("release check-tag v1.4.0")
 	.example("release check-tag gescat@v1.4.0-preview.2 --preview-branch develop")
 	.action(withErrorHandling(releaseCheckTag));
+
+cli
+	.command("release ota-signing <action>")
+	.describe(
+		"Release workflow steps for EAS Update code signing, run from the app folder: enabled (print true/false) | check-key",
+	)
+	.option(
+		"--certificate",
+		"Public certificate of the app (default certs/ota-signing.pem)",
+	)
+	.example("release ota-signing enabled")
+	.example("release ota-signing check-key")
+	.action(withErrorHandling(releaseOtaSigning));
 
 // ── stack ────────────────────────────────────────────────────────────────────
 // Every stack command reads the stacks source from --source or
