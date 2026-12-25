@@ -1,5 +1,11 @@
 # @padosoft/config
 
+## 1.5.3
+
+### Patch Changes
+
+- [#90](https://github.com/padosoft/ts-support/pull/90) [`055a9c4`](https://github.com/padosoft/ts-support/commit/055a9c4888e6cd61b9c46b28bf909710b2c60aea) Thanks [@47PADO47](https://github.com/47PADO47)! - Upgrade dependencies to their latest versions, and fix request body types with `@asteasolutions/zod-to-openapi` 9.
+
 ## 1.5.2
 
 ### Patch Changes
@@ -19,7 +25,6 @@
 - [#65](https://github.com/padosoft/ts-support/pull/65) [`24a9c73`](https://github.com/padosoft/ts-support/commit/24a9c73f3075b7f208790feed1a80082b39acfef) Thanks [@47PADO47](https://github.com/47PADO47)! - Make `@padosoft/config/types/i18next` actually augmentable, and configurable.
 
   `I18nConfig` declared `Locale: never; Translation: never`, so augmenting it failed with TS2717. Apps usually keep the augmentation in a `.d.ts` file, where `skipLibCheck: true` hid the error: `resources` stayed `never` and every `t()` call failed with "Type instantiation is excessively deep". Including the file without augmenting it broke `t()` the same way.
-
   - `I18nConfig` is now an empty interface and its members are read with `infer`, so every member is optional. `Locale` falls back to `string`. Without a `Translation`, i18next keeps its default, permissive typing.
   - New optional members `DefaultNS`, `EnableSelector` and `StrictKeyChecks` map to i18next's `defaultNS`, `enableSelector` and `strictKeyChecks`. Only declared members reach `CustomTypeOptions`, so other i18next options can still be set there directly.
   - `Locale` and `Translation` are exported. `i18n.languages` is now `readonly Locale[]`, matching i18next.
@@ -35,7 +40,6 @@
 ### Patch Changes
 
 - [#66](https://github.com/padosoft/ts-support/pull/66) [`9bc5206`](https://github.com/padosoft/ts-support/commit/9bc5206a6e18e045f9f993659db0a55c4128d0f6) Thanks [@47PADO47](https://github.com/47PADO47)! - Fix `@padosoft/config/types/nativewind`, `types/expo-router` and `types/css`, which the declaration build published broken.
-
   - `types/nativewind` was an empty `export {}`: Oxc's declaration emit drops `/// <reference />` directives, and the entry is only that directive. The build now copies each entry's reference directives back on top of its `.d.mts` (rebasing `path` ones on the output).
   - `types/expo-router` lost its import aliases in the bundled `.d.mts`, so every augmented interface extended itself (TS2310, hidden by `skipLibCheck`) and nothing was added. It now uses a namespace import, which bundles correctly.
   - `types/css` declared nothing: the bundled `.d.mts` is a module, where `declare module "*.css"` is ignored. The declarations now live in a script, `src/types/ambient/css.d.ts`, which the entry references.
@@ -50,7 +54,6 @@
 - [#60](https://github.com/padosoft/ts-support/pull/60) [`54d6e8f`](https://github.com/padosoft/ts-support/commit/54d6e8fdfa7453feeb2bfeac87ca7c52609713a1) Thanks [@lopadova](https://github.com/lopadova)! - Split the base tsconfig by TypeScript major so both TS 6 and TS 7 projects work.
 
   The four options deleted in TypeScript 7 (`noImplicitUseStrict`, `noStrictGenericChecks`, `suppressExcessPropertyErrors`, `suppressImplicitAnyIndexErrors`) made every `ts:check` fail with TS5023 under typescript 7.0.2 before any real code was checked. All four were set to `false` (the default), so they are semantically no-ops.
-
   - `@padosoft/config/typescript/base-ts7` — new, holds the shared TS 7-clean option set; destined to become the single base once TS 7 is the norm.
   - `@padosoft/config/typescript/base` — now extends `base-ts7` and re-adds only the four TS 6-only options, so projects still on TypeScript 6 keep them set explicitly.
 

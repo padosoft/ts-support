@@ -1,11 +1,18 @@
 # @padosoft/cli
 
+## 1.7.1
+
+### Patch Changes
+
+- [#90](https://github.com/padosoft/ts-support/pull/90) [`055a9c4`](https://github.com/padosoft/ts-support/commit/055a9c4888e6cd61b9c46b28bf909710b2c60aea) Thanks [@47PADO47](https://github.com/47PADO47)! - Upgrade dependencies to their latest versions, and fix request body types with `@asteasolutions/zod-to-openapi` 9.
+- Updated dependencies [[`055a9c4`](https://github.com/padosoft/ts-support/commit/055a9c4888e6cd61b9c46b28bf909710b2c60aea)]:
+  - @padosoft/config@1.5.3
+
 ## 1.7.0
 
 ### Minor Changes
 
 - [#80](https://github.com/padosoft/ts-support/pull/80) [`17957bf`](https://github.com/padosoft/ts-support/commit/17957bfea3939a8442ef8d5110109d131af129a4) Thanks [@47PADO47](https://github.com/47PADO47)! - Release foundation for tag-driven app releases, and bun-only, Codemod-based stacks.
-  
   - `padosoft release check-tag <tag>`: the release workflows' guard. Parses `vX.Y.Z`, `vX.Y.Z-preview.N`, `<app>@vX.Y.Z` and `<app>@vX.Y.Z-preview.N`; checks the tag commit is on `origin/<prod-branch>` (production) or `origin/<preview-branch>` / any branch (preview), and that a production tag matches the apps' `package.json` version; prints `profile=`, `version=`, `apps=` for `$GITHUB_OUTPUT`.
   - `padosoft release tag [patch|minor|major] [--preview] [--apps a,b] [--dry-run]`: bumps the apps to one version, commits `chore(release): vX.Y.Z`, tags and pushes; with changesets and no bump it tags the current version; `--preview` tags the next version's `-preview.N` without touching `package.json`; `--apps` tags `<app>@v…` per app.
   - `padosoft release apps` now tags `v<version>` when the repo has one app or all apps share one version (one GitHub Release with a section per app), and supports a single-app repo released from its root `package.json`. `--tag-format name` keeps the previous `<name>@<version>` tags.
@@ -17,7 +24,6 @@
 ### Minor Changes
 
 - [#79](https://github.com/padosoft/ts-support/pull/79) [`a8c70c1`](https://github.com/padosoft/ts-support/commit/a8c70c1463a972e440567f765810fdc4ea18d652) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `padosoft stack` and `padosoft agents setup`: keep projects on a shared stack read from a separate stacks source (local folder or cached git clone), with only the project's state in `.padosoft/stack.json`.
-  
   - `stack status | context | skill | plan` read the project's stacks, rules, skills and pending migrations; `stack context --if-present` is meant for agent session hooks.
   - `stack init | apply` create a project and apply recipes (packages, files, JSON merges), recording the choices and features they stand for.
   - `stack migrate | verify | mark` run migrations: package changes and a codemod, the agent's manual steps, verify commands, then the manifest update.
@@ -74,7 +80,6 @@
 ### Minor Changes
 
 - [#33](https://github.com/padosoft/ts-support/pull/33) [`d5ebec8`](https://github.com/padosoft/ts-support/commit/d5ebec8c27f3d9afa16f3a3ee15eb29945c8babd) Thanks [@47PADO47](https://github.com/47PADO47)! - Add three monorepo management commands: `dep add`, `expo update`, and `i18n extract`.
-
   - `dep add [packages...]` — adds packages to the workspace catalog and wires `catalog:` refs to all `apps/` and/or `packages/` members; supports `--tag`, `--scope`, `--dry-run`, `--install`
   - `expo update` — batch-updates all Expo packages (`expo`, `expo-*`, `@expo/*`) in the current workspace to a specified npm dist-tag (default: `canary`); handles `dependencies`, `devDependencies`, `overrides`, `workspaces.catalog`, and `patchedDependencies` keys
   - `i18n extract [paths...]` — extracts flat dot-notation translation keys from any locale file via dynamic import; supports `--format array|object`, `--file`, and `--table`
@@ -94,7 +99,6 @@
 ### Minor Changes
 
 - [#32](https://github.com/padosoft/ts-support/pull/32) [`b8068c4`](https://github.com/padosoft/ts-support/commit/b8068c410a773cf4c732d9f812be6d347c81de49) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `chalk` utility built on `node:util` `styleText`.
-
   - `@padosoft/utilities`: new `./lib/chalk` subpath export — a chainable, proxy-based `chalk` instance backed by Node's native `styleText` (auto-respects `NO_COLOR`/`FORCE_COLOR`)
   - `@padosoft/logger`: console transport colors now use `chalk` instead of raw ANSI escape codes
   - `@padosoft/cli`: CLI output (skip/write/create/error) is now colorized via `chalk`
@@ -111,7 +115,6 @@
 - [#26](https://github.com/padosoft/ts-support/pull/26) [`5679698`](https://github.com/padosoft/ts-support/commit/5679698c3e0e3a868d3b8d4037df70747e45a643) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `@padosoft/cli` package with `padosoft` binary for scaffolding in @padosoft monorepos.
 
   Commands:
-
   - `padosoft new package --name <n> --type ts|rn [--scope @myorg]` — scaffold a new ts-support or rn-support package with package.json, tsconfig, tsdown config, and src/index.ts
   - `padosoft new component --name <n> --pkg <pkg> [--variants]` — create a NativeWind-styled RN component (with optional CVA variants)
   - `padosoft new hook --name <n> --pkg <pkg>` — create a typed React hook stub

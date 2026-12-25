@@ -1,11 +1,16 @@
 # @padosoft/react
 
+## 1.3.1
+
+### Patch Changes
+
+- [#88](https://github.com/padosoft/ts-support/pull/88) [`ce9de76`](https://github.com/padosoft/ts-support/commit/ce9de760596ef8d89a2669828da703b5c89b16ec) Thanks [@47PADO47](https://github.com/47PADO47)! - `genericMemo` now keeps the wrapped component's generic call signature instead of collapsing type parameters through `ComponentProps`, so invariant props such as react-hook-form `Control<T>` type-check at call sites.
+
 ## 1.3.0
 
 ### Minor Changes
 
 - [`b9fef85`](https://github.com/padosoft/ts-support/commit/b9fef85ec2bcc8c44dcbb7092b6c3a457157aaeb) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `componentRegistry`, `useComponentOverride`, and `withComponentOverride` from `@padosoft/react`.
-
   - `componentRegistry` — singleton registry for swapping React components at runtime (white-labelling, theming).
   - `useComponentOverride(fallback, key?)` — hook that reactively resolves an override from the registry via `useSyncExternalStore`.
   - `withComponentOverride(component, key?)` — HOC that wraps a component so all usage sites automatically check the registry without any per-call boilerplate. Resolves the key from `displayName` (with `.type` fallback for `memo()`-wrapped inputs).
@@ -41,7 +46,6 @@
 ### Major Changes
 
 - [#21](https://github.com/padosoft/ts-support/pull/21) [`318a721`](https://github.com/padosoft/ts-support/commit/318a721a402a4222a031e37446df4956f2a7692f) Thanks [@47PADO47](https://github.com/47PADO47)! - New package `@padosoft/react` with generic React utilities:
-
   - `useConfig(configuration, key?)` — `useSyncExternalStore`-backed hook for any `Configuration<T>` from `@padosoft/utilities`
   - `HOC` type, `composeHOCs`, `withWrap`, `withCreate`, `wrapProviders`, `getComponentName` — HOC composition utilities extracted from gescat-mobile-app
 

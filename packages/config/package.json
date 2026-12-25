@@ -10,7 +10,7 @@
 		"padosoft"
 	],
 	"type": "module",
-	"version": "1.5.2",
+	"version": "1.5.3",
 	"repository": {
 		"url": "git+https://github.com/padosoft/ts-support.git"
 	},
