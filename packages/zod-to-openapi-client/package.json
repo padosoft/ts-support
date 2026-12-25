@@ -27,6 +27,7 @@
 		"ts:check": "tsc --noEmit"
 	},
 	"devDependencies": {
+		"@asteasolutions/zod-to-openapi": "^9.3.0",
 		"@padosoft/config": "workspace:^",
 		"@padosoft/openapi-client": "workspace:^"
 	},

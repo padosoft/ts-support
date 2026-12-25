@@ -100,9 +100,9 @@
 		"./tools/biome": "./src/tools/biome.json"
 	},
 	"dependencies": {
-		"unplugin": "^3.7.0"
+		"unplugin": "^3.8.0"
 	},
 	"devDependencies": {
-		"i18next": "^27.1.3"
+		"i18next": "^27.2.17"
 	}
 }

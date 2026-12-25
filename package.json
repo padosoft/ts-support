@@ -18,25 +18,29 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.8",
-		"@changesets/changelog-github": "^1.0.1",
-		"@changesets/cli": "^3.0.3",
-		"@turbo/gen": "^2.11.11",
-		"@types/bun": "1.4.4",
-		"tsdown": "^0.23.7",
-		"turbo": "^2.11.11",
-		"typescript": "^7.0.2"
+		"@biomejs/biome": "^2.6.12",
+		"@changesets/changelog-github": "^2.0.1",
+		"@changesets/cli": "^3.2.0",
+		"@padosoft/config": "workspace:^",
+		"@padosoft/logger": "workspace:^",
+		"@padosoft/utilities": "workspace:^",
+		"@turbo/gen": "^2.11.17",
+		"@types/bun": "1.5.0",
+		"tsdown": "^0.23.12",
+		"turbo": "^2.11.17",
+		"typescript": "^7.1.2",
+		"zod": "catalog:"
 	},
 	"workspaces": {
 		"packages": [
 			"packages/*"
 		],
 		"catalog": {
-			"zod": "^4.1.11"
+			"zod": "^4.6.7"
 		}
 	},
 	"engines": {
 		"node": ">=22.18.0"
 	},
-	"packageManager": "bun@1.2.20"
+	"packageManager": "bun@1.5.0"
 }
