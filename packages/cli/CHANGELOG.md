@@ -1,5 +1,11 @@
 # @padosoft/cli
 
+## 1.8.0
+
+### Minor Changes
+
+- [#91](https://github.com/padosoft/ts-support/pull/91) [`faf3377`](https://github.com/padosoft/ts-support/commit/faf3377dd4a84bfb0c05851bf7cce55af2d968b0) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `padosoft release ota-signing <enabled|check-key>`, the EAS Update code signing steps of a release workflow.
+
 ## 1.7.1
 
 ### Patch Changes
