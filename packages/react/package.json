@@ -23,10 +23,11 @@
 	},
 	"scripts": {
 		"build": "tsdown",
-		"ts:check": "tsc --noEmit"
+		"ts:check": "tsc --noEmit && tsc --noEmit -p tests"
 	},
 	"devDependencies": {
 		"@padosoft/config": "workspace:^",
+		"@tanstack/react-query": "^5.103.2",
 		"react": "^19.3.1",
 		"@types/react": "^19.3.4"
 	},
@@ -34,7 +35,13 @@
 		"@padosoft/utilities": "workspace:^"
 	},
 	"peerDependencies": {
+		"@tanstack/react-query": ">=5.103.2",
 		"react": ">=19.2.8"
+	},
+	"peerDependenciesMeta": {
+		"@tanstack/react-query": {
+			"optional": true
+		}
 	},
 	"exports": {
 		".": {
@@ -56,6 +63,18 @@
 		"./memo": {
 			"default": "./dist/memo.mjs",
 			"types": "./dist/memo.d.mts"
+		},
+		"./query": {
+			"default": "./dist/query/index.mjs",
+			"types": "./dist/query/index.d.mts"
+		},
+		"./query/persist": {
+			"default": "./dist/query/persist.mjs",
+			"types": "./dist/query/persist.d.mts"
+		},
+		"./query/query-client": {
+			"default": "./dist/query/query-client.mjs",
+			"types": "./dist/query/query-client.d.mts"
 		},
 		"./use-component-override": {
 			"default": "./dist/use-component-override.mjs",
