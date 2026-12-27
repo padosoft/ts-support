@@ -1,5 +1,11 @@
 # @padosoft/react
 
+## 1.4.0
+
+### Minor Changes
+
+- [#93](https://github.com/padosoft/ts-support/pull/93) [`d1808e9`](https://github.com/padosoft/ts-support/commit/d1808e93e5b7d92cf3a95c5861326eb688d59622) Thanks [@47PADO47](https://github.com/47PADO47)! - New `@padosoft/react/query`: `createQueryClient` whose mutations toast (`successMessage`, `errorMessage`), log (`onMutationError`) and invalidate (`invalidates`) from their `meta`, plus `shouldPersistQuery` and `QUERY_CLIENT_PERSISTENCE_VERSION`. Works on the web and on React Native.
+
 ## 1.3.1
 
 ### Patch Changes
