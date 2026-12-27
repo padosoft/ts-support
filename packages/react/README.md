@@ -86,3 +86,30 @@ const withLogger: HOC = (Component) => {
   return Wrapped;
 };
 ```
+
+## `@padosoft/react/query`
+
+Needs `@tanstack/react-query`. Works on the web and on React Native.
+
+```ts
+import { createQueryClient } from "@padosoft/react/query";
+
+export const queryClient = createQueryClient({
+	staleTime: 60_000,
+	notify: { success: toast.success, error: toast.error }, // your toast
+	onMutationError: (error) => logger.warn("mutation failed", error),
+});
+
+useMutation({
+	mutationFn: addToCart,
+	meta: {
+		successMessage: t("cart.added"),
+		errorMessage: (error) => error.message,
+		invalidates: [cartKeys.all, stockKeys.all],
+	},
+});
+```
+
+`meta` also takes `successTitle`, `errorTitle` and `skipToast`. It is typed once `@padosoft/react/query` is imported, so do not declare `mutationMeta` again in the app. The mutation stays pending until the invalidated queries have refetched.
+
+`shouldPersistQuery` and `QUERY_CLIENT_PERSISTENCE_VERSION` persist the queries marked with `meta.persist` (and `meta.ttl`).
