@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\CreateBook\CreateBookHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\CreateBook\CreateBookInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\CreateBook\CreateBookReply;
+
+final class CreateBook implements CreateBookHandler
+{
+    public function handle(CreateBookInput $input, RequestContext $context): CreateBookReply
+    {
+        throw new LogicException('books.create is not implemented yet.');
+    }
+
+    public function isbnChecksum(CreateBookInput $input, RequestContext $context): array
+    {
+        throw new LogicException('books.create is not implemented yet.');
+    }
+}

@@ -1,0 +1,134 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/library/events/book-added.v1.json",
+    "type": "object",
+    "properties": {
+        "book": {
+            "$ref": "#/$defs/Book"
+        },
+        "labels": {
+            "type": "object",
+            "propertyNames": {
+                "type": "string"
+            },
+            "additionalProperties": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "book"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "Book": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "subtitle": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "isbn": {
+                    "type": "string"
+                },
+                "authors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/Author"
+                    }
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "status": {
+                    "type": "string",
+                    "examples": [
+                        "available",
+                        "lent"
+                    ],
+                    "x-open-enum": [
+                        "available",
+                        "lent"
+                    ]
+                },
+                "published_on": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "labels": {
+                    "type": "object",
+                    "propertyNames": {
+                        "type": "string"
+                    },
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "revision": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                }
+            },
+            "required": [
+                "id",
+                "title",
+                "subtitle",
+                "isbn",
+                "authors",
+                "tags",
+                "status",
+                "published_on",
+                "labels",
+                "revision"
+            ],
+            "additionalProperties": false
+        },
+        "Author": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                },
+                "born": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": -3000,
+                            "maximum": 3000
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "name",
+                "born"
+            ],
+            "additionalProperties": false
+        }
+    }
+}

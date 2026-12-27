@@ -1,0 +1,15 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/library/books.lend.params.json",
+    "type": "object",
+    "properties": {
+        "book_id": {
+            "type": "string",
+            "pattern": "^bok_[a-z0-9]+$"
+        }
+    },
+    "required": [
+        "book_id"
+    ],
+    "additionalProperties": false
+}

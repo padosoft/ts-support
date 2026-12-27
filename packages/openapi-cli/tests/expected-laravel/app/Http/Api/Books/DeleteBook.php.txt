@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\DeleteBook\DeleteBookHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\DeleteBook\DeleteBookInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\DeleteBook\DeleteBookReply;
+
+final class DeleteBook implements DeleteBookHandler
+{
+    public function handle(DeleteBookInput $input, RequestContext $context): DeleteBookReply
+    {
+        throw new LogicException('books.delete is not implemented yet.');
+    }
+}

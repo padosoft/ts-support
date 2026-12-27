@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\PublicRequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetStatus\GetStatusHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetStatus\GetStatusInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetStatus\GetStatusReply;
+
+final class GetStatus implements GetStatusHandler
+{
+    public function handle(GetStatusInput $input, PublicRequestContext $context): GetStatusReply
+    {
+        throw new LogicException('books.status is not implemented yet.');
+    }
+}

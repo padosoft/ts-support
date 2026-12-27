@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ListBooks\ListBooksHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ListBooks\ListBooksInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ListBooks\ListBooksReply;
+
+final class ListBooks implements ListBooksHandler
+{
+    public function handle(ListBooksInput $input, RequestContext $context): ListBooksReply
+    {
+        throw new LogicException('books.list is not implemented yet.');
+    }
+}

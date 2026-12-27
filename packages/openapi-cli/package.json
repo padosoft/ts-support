@@ -1,0 +1,53 @@
+{
+	"name": "@padosoft/openapi-cli",
+	"description": "The openapi command: creates endpoint files, generates the client and checks an API made with @padosoft/openapi",
+	"keywords": [
+		"openapi",
+		"cli",
+		"codegen",
+		"typescript",
+		"padosoft"
+	],
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"types": "./dist/index.d.mts",
+	"bin": {
+		"openapi": "./dist/bin.mjs"
+	},
+	"files": [
+		"dist",
+		"llms.txt",
+		"skills"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"repository": {
+		"url": "git+https://github.com/padosoft/ts-support.git"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"ts:check": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json"
+	},
+	"dependencies": {
+		"@padosoft/openapi": "workspace:^"
+	},
+	"devDependencies": {
+		"@padosoft/config": "workspace:^",
+		"@tanstack/react-query": "^5.108.10",
+		"@types/react": "^19.3.4",
+		"@valibot/to-json-schema": "^1.8.1",
+		"react": "^19.3.1",
+		"valibot": "^1.6.0",
+		"zod": "catalog:"
+	},
+	"exports": {
+		".": {
+			"default": "./dist/index.mjs",
+			"types": "./dist/index.d.mts"
+		},
+		"./package.json": "./package.json"
+	}
+}

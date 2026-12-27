@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use Tests\TestCase;
+
+final class EditBookTest extends TestCase
+{
+    public function test_it_answers(): void
+    {
+        $this->fail('Write the test of books.edit.');
+    }
+}

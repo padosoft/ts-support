@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\LendBook\LendBookHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\LendBook\LendBookInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\LendBook\LendBookReply;
+
+final class LendBook implements LendBookHandler
+{
+    public function handle(LendBookInput $input, RequestContext $context): LendBookReply
+    {
+        throw new LogicException('books.lend is not implemented yet.');
+    }
+}

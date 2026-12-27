@@ -1,0 +1,521 @@
+{
+	"components": {
+		"schemas": {
+			"Problem": {
+				"description": "Error body, following RFC 9457.",
+				"properties": {
+					"code": {
+						"description": "Stable identifier to branch on.",
+						"type": "string"
+					},
+					"detail": {
+						"description": "What happened this time.",
+						"type": "string"
+					},
+					"details": {
+						"description": "Extra data, described by each error."
+					},
+					"issues": {
+						"description": "Every field that does not match the contract.",
+						"items": {
+							"properties": {
+								"message": {
+									"type": "string"
+								},
+								"path": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"message",
+								"path"
+							],
+							"type": "object"
+						},
+						"type": "array"
+					},
+					"resolution": {
+						"description": "What the caller can do.",
+						"type": "string"
+					},
+					"status": {
+						"type": "integer"
+					},
+					"title": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"code",
+					"detail",
+					"resolution",
+					"status",
+					"title",
+					"type"
+				],
+				"type": "object"
+			}
+		},
+		"securitySchemes": {
+			"token": {
+				"scheme": "bearer",
+				"type": "http"
+			}
+		}
+	},
+	"info": {
+		"description": "A small library.",
+		"title": "Library",
+		"version": "1.0.0",
+		"x-generated-by": "@padosoft/openapi-cli"
+	},
+	"openapi": "3.1.1",
+	"paths": {
+		"/books": {
+			"get": {
+				"description": "Lists the books, optionally only those with a tag.",
+				"operationId": "books.list",
+				"responses": {
+					"200": {
+						"description": "The books.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"items": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "Id of the book."
+													},
+													"title": {
+														"type": "string",
+														"description": "Title of the book."
+													}
+												},
+												"required": [
+													"id",
+													"title"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"items"
+									],
+									"additionalProperties": false
+								},
+								"examples": {
+									"One book": {
+										"summary": "One book",
+										"value": {
+											"items": [
+												{
+													"id": "a",
+													"title": "Gardens"
+												}
+											]
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"unauthorized"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`unauthorized`: The request has no valid credentials. Send valid credentials."
+					},
+					"403": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"forbidden"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`forbidden`: The caller is not allowed to do this. Do not repeat the request unchanged. `detail` says why it was refused, as far as the server tells."
+					},
+					"422": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"validationFailed"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`validationFailed`: The request does not match the contract. Fix the fields listed in issues."
+					},
+					"500": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"internalError"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`internalError`: The server failed unexpectedly. Retry later. If it continues, check the server log."
+					}
+				},
+				"summary": "List books",
+				"tags": [
+					"books"
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tags",
+						"required": false,
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tags to keep."
+					}
+				],
+				"security": [
+					{
+						"token": []
+					}
+				]
+			}
+		},
+		"/books/{id}": {
+			"put": {
+				"description": "Changes the title of a book.",
+				"operationId": "books.rename",
+				"responses": {
+					"200": {
+						"description": "The book.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"description": "Id of the book."
+										},
+										"title": {
+											"type": "string",
+											"description": "Title of the book."
+										}
+									},
+									"required": [
+										"id",
+										"title"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"invalidJson"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`invalidJson`: The request body is not valid JSON. Send a JSON body with content type application/json."
+					},
+					"401": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"unauthorized"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`unauthorized`: The request has no valid credentials. Send valid credentials."
+					},
+					"403": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"forbidden"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`forbidden`: The caller is not allowed to do this. Do not repeat the request unchanged. `detail` says why it was refused, as far as the server tells."
+					},
+					"404": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"bookNotFound"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`bookNotFound`: The book does not exist. List the books and use one of their ids."
+					},
+					"413": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"payloadTooLarge"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`payloadTooLarge`: The request body is too large. Send a smaller body."
+					},
+					"415": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"unsupportedMediaType"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`unsupportedMediaType`: The content type of the body is not accepted. Send one of the content types listed for the endpoint."
+					},
+					"422": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"validationFailed"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`validationFailed`: The request does not match the contract. Fix the fields listed in issues."
+					},
+					"500": {
+						"content": {
+							"application/problem+json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/Problem"
+										},
+										{
+											"properties": {
+												"code": {
+													"enum": [
+														"internalError"
+													]
+												}
+											}
+										}
+									]
+								}
+							}
+						},
+						"description": "`internalError`: The server failed unexpectedly. Retry later. If it continues, check the server log."
+					}
+				},
+				"summary": "Rename a book",
+				"tags": [
+					"books"
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"description": "Id of the book."
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"title": {
+										"type": "string",
+										"minLength": 1,
+										"description": "The new title."
+									}
+								},
+								"required": [
+									"title"
+								]
+							}
+						}
+					},
+					"required": true
+				},
+				"security": [
+					{
+						"token": [
+							"write"
+						]
+					}
+				]
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/api/v1"
+		}
+	],
+	"tags": [
+		{
+			"description": "Books on the shelves.",
+			"name": "books"
+		}
+	]
+}

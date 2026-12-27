@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\EditBook\EditBookHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\EditBook\EditBookInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\EditBook\EditBookReply;
+
+final class EditBook implements EditBookHandler
+{
+    public function handle(EditBookInput $input, RequestContext $context): EditBookReply
+    {
+        throw new LogicException('books.edit is not implemented yet.');
+    }
+}

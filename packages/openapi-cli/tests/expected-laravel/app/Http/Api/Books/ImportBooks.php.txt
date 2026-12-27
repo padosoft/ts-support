@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ImportBooks\ImportBooksHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ImportBooks\ImportBooksInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\ImportBooks\ImportBooksReply;
+
+final class ImportBooks implements ImportBooksHandler
+{
+    public function handle(ImportBooksInput $input, RequestContext $context): ImportBooksReply
+    {
+        throw new LogicException('books.import is not implemented yet.');
+    }
+}

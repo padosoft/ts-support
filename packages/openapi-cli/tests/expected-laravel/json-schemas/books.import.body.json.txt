@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/library/books.import.body.json",
+    "type": "object",
+    "properties": {
+        "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "format": "uri"
+        },
+        "format": {
+            "type": "string",
+            "maxLength": 20,
+            "x-open-enum": [
+                "marc",
+                "onix"
+            ]
+        }
+    },
+    "required": [
+        "url"
+    ],
+    "additionalProperties": false
+}

@@ -1,0 +1,134 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/library/Operation.json",
+    "properties": {
+        "cost": {
+            "anyOf": [
+                {
+                    "properties": {
+                        "amount": {
+                            "type": "string"
+                        },
+                        "currency": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "amount",
+                        "currency"
+                    ],
+                    "type": "object",
+                    "additionalProperties": false
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "created_at": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "error": {
+            "anyOf": [
+                {
+                    "type": "object"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "finished_at": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "id": {
+            "type": "string"
+        },
+        "kind": {
+            "type": "string"
+        },
+        "object": {
+            "const": "operation",
+            "type": "string"
+        },
+        "progress": {
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "percent": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "stage": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "percent"
+            ],
+            "type": "object",
+            "additionalProperties": false
+        },
+        "result": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "imported": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                        }
+                    },
+                    "required": [
+                        "imported"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "status": {
+            "enum": [
+                "queued",
+                "running",
+                "waiting",
+                "succeeded",
+                "failed",
+                "cancelled"
+            ],
+            "type": "string"
+        }
+    },
+    "required": [
+        "object",
+        "id",
+        "kind",
+        "status",
+        "cost",
+        "error",
+        "created_at",
+        "finished_at",
+        "progress",
+        "result"
+    ],
+    "type": "object",
+    "additionalProperties": false
+}
