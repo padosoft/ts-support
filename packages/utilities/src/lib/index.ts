@@ -8,6 +8,7 @@ export * from "./dates";
 export * from "./errors";
 export * from "./formatters";
 export * from "./git-commit";
+export * from "./http";
 export * from "./module-interop";
 export * from "./observe";
 export * from "./promise";

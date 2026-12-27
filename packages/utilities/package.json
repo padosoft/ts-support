@@ -70,6 +70,26 @@
 			"default": "./dist/lib/github.mjs",
 			"types": "./dist/lib/github.d.mts"
 		},
+		"./lib/http": {
+			"default": "./dist/lib/http/index.mjs",
+			"types": "./dist/lib/http/index.d.mts"
+		},
+		"./lib/http/create-fetch": {
+			"default": "./dist/lib/http/create-fetch.mjs",
+			"types": "./dist/lib/http/create-fetch.d.mts"
+		},
+		"./lib/http/network-errors": {
+			"default": "./dist/lib/http/network-errors.mjs",
+			"types": "./dist/lib/http/network-errors.d.mts"
+		},
+		"./lib/http/problem-details": {
+			"default": "./dist/lib/http/problem-details.mjs",
+			"types": "./dist/lib/http/problem-details.d.mts"
+		},
+		"./lib/http/retry-after": {
+			"default": "./dist/lib/http/retry-after.mjs",
+			"types": "./dist/lib/http/retry-after.d.mts"
+		},
 		"./lib/json-file": {
 			"default": "./dist/lib/json-file.mjs",
 			"types": "./dist/lib/json-file.d.mts"
