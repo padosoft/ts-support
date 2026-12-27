@@ -13,15 +13,117 @@ import type {
 	CustomMiddlewareFunction,
 	CustomMiddlewareKeys,
 	OnResponseErrorMiddlewareFunction,
+	OpenApiClientOptions,
 	OpenApiPaths,
+	ProblemDetails,
 	ReturnTypeFromClientMethod,
+	SafeFetchResult,
 	StoredMiddleware,
 } from "../types/base";
+import { withPolicies } from "./policies";
 import {
 	extractErrorCause,
 	isOpenApiFetchClient,
 	safeJSONStringify,
 } from "./utils";
+
+/**
+ * Marks a descriptor whose name nobody chose: one that a shorthand built from a
+ * bare callback, or a native one that `createMiddleware` named after its type.
+ * It is added next to the others and never replaced. A symbol, so that it
+ * survives a spread copy of the descriptor.
+ */
+const UNNAMED = Symbol("unnamed");
+
+/** One registration made through `use()`. */
+interface Registration<C, Paths extends OpenApiPaths> {
+	descriptor: StoredMiddleware<C>;
+	/**
+	 * For a native hook: the object handed to openapi-fetch, whose `eject`
+	 * compares by identity, and every client it was registered on.
+	 */
+	native?: { hooks: Middleware; clients: Client<Paths, MediaType>[] };
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+	return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+/**
+ * Whether an error body without `message` is a Problem Details body (RFC 9457):
+ * declared as one by its content type, or shaped like one.
+ */
+function isProblemDetails(
+	body: unknown,
+	response: Response,
+): body is ProblemDetails {
+	if (!isObject(body) || Object.keys(body).length === 0) return false;
+
+	const contentType = response.headers?.get("Content-Type");
+	if (contentType?.toLowerCase().includes("application/problem+json")) {
+		return true;
+	}
+
+	return (
+		typeof body["title"] === "string" &&
+		(typeof body["detail"] === "string" ||
+			typeof body["type"] === "string" ||
+			typeof body["status"] === "number")
+	);
+}
+
+/**
+ * The error that the default `createApiError` returns, so the one that
+ * `wrapFetchCall` throws for an HTTP error response.
+ *
+ * @example
+ * ```ts
+ * try {
+ *   await client.getUser("123");
+ * } catch (error) {
+ *   if (error instanceof ApiError && error.is("USER_NOT_FOUND")) return null;
+ *   throw error;
+ * }
+ * ```
+ */
+export class ApiError extends Error {
+	/** The HTTP status code. */
+	readonly status: number;
+	/** The `code` of the error body, or `"UNKNOWN"` for an unreadable body. */
+	readonly code: string | undefined;
+	/** The error body, when it is an object. */
+	readonly problem: ProblemDetails | undefined;
+	/** The HTTP response, when the error comes from one. */
+	readonly response: Response | undefined;
+
+	constructor(
+		message: string,
+		details: {
+			status: number;
+			code?: string | undefined;
+			problem?: ProblemDetails | undefined;
+			response?: Response | undefined;
+			cause?: unknown;
+		},
+	) {
+		super(
+			message,
+			details.cause !== undefined ? { cause: details.cause } : undefined,
+		);
+		// Keeps `instanceof` working where classes are compiled to functions.
+		Object.setPrototypeOf(this, new.target.prototype);
+		this.name = "ApiError";
+		this.status = details.status;
+		this.code = details.code;
+		this.problem = details.problem;
+		this.response = details.response;
+	}
+
+	/** Whether the error body carries this `code`. */
+	is(code: string): boolean {
+		return this.code === code;
+	}
+}
 
 /**
  * Type-safe wrapper around an openapi-fetch {@link Client}.
@@ -37,6 +139,11 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	protected client: Client<Paths, MediaType>;
 	/** Registry of named middlewares currently attached to this client. */
 	protected middlewares: Map<string, StoredMiddleware<typeof this>> = new Map();
+	/**
+	 * Every registration in order. `middlewares` holds only the latest one of
+	 * each name, while several shorthand callbacks can share a name.
+	 */
+	private middlewareRegistrations: Registration<this, Paths>[] = [];
 	/** Middleware types that map directly to native openapi-fetch hooks. */
 	protected static INTERNAL_MIDDLEWARES: LiteralUnion<
 		keyof Middleware,
@@ -54,14 +161,14 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	static createClient<Paths extends OpenApiPaths>(
 		options?: ClientOptions,
 	): Client<Paths> {
-		return createClient<Paths, MediaType>(options);
+		return createClient<Paths, MediaType>(withPolicies(options));
 	}
 
 	/**
 	 * Creates a typed middleware descriptor that can be passed to {@link use}.
 	 *
-	 * If `name` is omitted the middleware `type` is used as its name,
-	 * meaning only one middleware per type can be registered at a time.
+	 * If `name` is omitted the middleware `type` is used as its name. Native
+	 * middlewares without a name never replace each other.
 	 *
 	 * @typeParam K - The middleware hook type (e.g. `"onRequest"`, `"onResponse"`).
 	 * @typeParam N - Optional custom name for the middleware.
@@ -105,8 +212,13 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 		name: N | (N extends undefined ? K : N);
 	} {
 		return {
-			name: (options.name || options.type) as N extends undefined ? K : N,
 			...options,
+			// SAFETY: the name is `N` when given, and the type `K` when not.
+			name: (options.name ?? options.type) as N extends undefined ? K : N,
+			...(options.name === undefined &&
+			OpenApiClient.INTERNAL_MIDDLEWARES.includes(options.type)
+				? { [UNNAMED]: true }
+				: undefined),
 		};
 	}
 
@@ -114,10 +226,17 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * Replaces the underlying client with a new one built from the given
 	 * options, or swaps in an existing {@link Client} instance directly.
 	 *
-	 * @param optionsOrClient - Either {@link ClientOptions} to create a new
+	 * @param optionsOrClient - Either {@link OpenApiClientOptions} to create a new
 	 *   client, or an already-instantiated openapi-fetch {@link Client}.
 	 *   When `undefined`, the call is a no-op.
 	 * @returns `this` for chaining.
+	 *
+	 * With options, the middlewares of this client also apply to the new client.
+	 * With a client instance, they stay where they were registered, and
+	 * {@link configuration} becomes `undefined`.
+	 *
+	 * The policies are those of the new options only, and do not apply to a
+	 * client instance.
 	 *
 	 * @example // With client options:
 	 * ```ts
@@ -132,12 +251,15 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * client.setClient(raw);
 	 * ```
 	 */
-	setClient(optionsOrClient?: ClientOptions | Client<Paths, MediaType>): this {
+	setClient(
+		optionsOrClient?: OpenApiClientOptions | Client<Paths, MediaType>,
+	): this {
 		if (!optionsOrClient) {
 			return this;
 		}
 
 		if (isOpenApiFetchClient<Paths>(optionsOrClient)) {
+			if (optionsOrClient !== this.client) this.options = undefined;
 			this.client = optionsOrClient;
 			return this;
 		}
@@ -145,11 +267,17 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 		this.client = OpenApiClient.createClient<Paths>(optionsOrClient);
 		this.options = optionsOrClient;
 
+		for (const { native } of this.liveRegistrations()) {
+			if (!native) continue;
+			this.client.use(native.hooks);
+			native.clients.push(this.client);
+		}
+
 		return this;
 	}
 
 	/**
-	 * @param optionsOrClient - {@link ClientOptions} to configure a new client,
+	 * @param optionsOrClient - {@link OpenApiClientOptions} to configure a new client,
 	 *   or an existing openapi-fetch {@link Client} to wrap.
 	 *
 	 * @example
@@ -159,7 +287,9 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * });
 	 * ```
 	 */
-	constructor(optionsOrClient?: ClientOptions | Client<Paths, MediaType>) {
+	constructor(
+		optionsOrClient?: OpenApiClientOptions | Client<Paths, MediaType>,
+	) {
 		this.client = OpenApiClient.createClient<Paths>();
 		this.setClient(optionsOrClient);
 	}
@@ -168,10 +298,11 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * Creates a shallow clone of this client with all registered middlewares.
 	 *
 	 * The clone receives a fresh openapi-fetch client whose options are
-	 * merged from the original options and the provided overrides.
+	 * merged from the original options and the provided overrides. It is a plain
+	 * {@link OpenApiClient} unless the subclass overrides {@link createInstance}.
 	 *
-	 * @param options - Optional {@link ClientOptions} overrides for the clone.
-	 * @returns A new {@link OpenApiClient} instance.
+	 * @param options - Optional {@link OpenApiClientOptions} overrides for the clone.
+	 * @returns A new client.
 	 *
 	 * @example
 	 * ```ts
@@ -180,19 +311,67 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * });
 	 * ```
 	 */
-	clone(options?: ClientOptions): OpenApiClient<Paths> {
-		const newClient = OpenApiClient.createClient<Paths>({
-			...this.options,
-			...options,
-		});
+	clone(options?: OpenApiClientOptions): OpenApiClient<Paths> {
+		const configuration =
+			this.options || options ? { ...this.options, ...options } : undefined;
 
-		const cloned = new OpenApiClient<Paths>(newClient) as this;
+		// SAFETY: only the members declared by this class are used on the clone.
+		const cloned = this.createInstance(
+			OpenApiClient.createClient<Paths>(configuration),
+		) as this;
+		cloned.options = configuration;
 
-		for (const middleware of this.middlewares.values()) {
+		// A constructor may register middlewares of its own. Drop them, so that
+		// the clone has exactly those of this client, each of them once.
+		for (const registration of [...cloned.middlewareRegistrations]) {
+			cloned.dropRegistration(registration);
+		}
+		cloned.middlewares.clear();
+
+		// In the order of registration, then those set on the registry directly.
+		const live = this.liveRegistrations().map(({ descriptor }) => descriptor);
+		const direct = [...this.middlewares.values()].filter(
+			(descriptor) => !live.includes(descriptor),
+		);
+		for (const middleware of [...live, ...direct]) {
 			cloned.use(middleware);
 		}
 
+		// `onResponseError` middlewares run in the order of the names.
+		for (const name of this.middlewares.keys()) {
+			const stored = cloned.middlewares.get(name);
+			if (!stored) continue;
+			cloned.middlewares.delete(name);
+			cloned.middlewares.set(name, stored);
+		}
+
 		return cloned;
+	}
+
+	/**
+	 * Builds the instance that {@link clone} returns. Override it to make a clone
+	 * keep the type of your subclass.
+	 *
+	 * @param client - The openapi-fetch client of the clone.
+	 *
+	 * @example
+	 * ```ts
+	 * class MyApiClient extends OpenApiClient<paths> {
+	 *   protected override createInstance(client: Client<paths, MediaType>) {
+	 *     return new MyApiClient(client);
+	 *   }
+	 * }
+	 *
+	 * // `clone()` is typed as the base class: assert your own.
+	 * const copy = client.clone() as unknown as MyApiClient;
+	 * ```
+	 */
+	protected createInstance(
+		client: Client<Paths, MediaType>,
+	): Pick<OpenApiClient<Paths>, "instance" | "configuration"> {
+		// Not typed as `OpenApiClient<Paths>`: the `this` in its members makes a
+		// subclass with members of its own not assignable to it.
+		return new OpenApiClient<Paths>(client);
 	}
 
 	/** The underlying openapi-fetch client (read-only). */
@@ -211,17 +390,27 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * @param status - The HTTP status code.
 	 * @param details - Arbitrary error payload; a `cause` property is extracted
 	 *   and forwarded as the `Error.cause`.
-	 * @returns An `Error` whose message includes the status and a JSON
+	 * @returns An {@link ApiError} whose message includes the status and a JSON
 	 *   representation of the remaining details.
 	 */
 	protected createApiError(status: number, details: unknown): Error {
 		const { cause, rest } = extractErrorCause(details);
 
-		const error = new Error(
-			`API Error ${status}: ${safeJSONStringify(rest)}`,
-			cause !== undefined ? { cause } : undefined,
-		);
-		return error;
+		const body = isObject(rest) ? rest : undefined;
+		const code = typeof body?.["code"] === "string" ? body["code"] : undefined;
+		// What `wrapFetchCall` passes for an unreadable body is not a body.
+		const isPlaceholder =
+			cause !== undefined &&
+			code === "UNKNOWN" &&
+			Object.keys(body ?? {}).length === 1;
+
+		return new ApiError(`API Error ${status}: ${safeJSONStringify(rest)}`, {
+			status,
+			code,
+			problem: isPlaceholder ? undefined : body,
+			response: cause instanceof Response ? cause : undefined,
+			cause,
+		});
 	}
 
 	/**
@@ -247,6 +436,10 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 
 	/**
 	 * Registers a middleware on this client.
+	 *
+	 * A middleware registered with the name and type of an earlier one replaces
+	 * it. Callbacks given to a shorthand such as {@link onRequest}, and native
+	 * middlewares created without a name, are never replaced.
 	 *
 	 * If the middleware type corresponds to a native openapi-fetch hook
 	 * (`onRequest`, `onResponse`, `onError`) it is forwarded to the
@@ -274,27 +467,103 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	use<K extends ClientMiddlewareType, N extends string>(
 		middleware: ClientMiddleware<K, N, this>,
 	): this {
-		this.middlewares.set(middleware.name, middleware);
+		const { name } = middleware;
+
+		if (!(UNNAMED in middleware)) {
+			for (const previous of this.registrationsNamed(name)) {
+				const { descriptor } = previous;
+				if (!(UNNAMED in descriptor) && descriptor.type === middleware.type) {
+					this.dropRegistration(previous);
+				}
+			}
+		}
+
+		const registration: Registration<this, Paths> = { descriptor: middleware };
+		this.middlewareRegistrations.push(registration);
+		this.middlewares.set(name, middleware);
 
 		if (!OpenApiClient.INTERNAL_MIDDLEWARES.includes(middleware.type)) {
 			return this;
 		}
 
-		const middlewareObj = {
+		const hooks = {
 			[middleware.type]: (
 				this.addClientToMiddleware as (m: unknown) => unknown
 			)(middleware.middleware),
 		} satisfies Partial<Middleware>;
-		this.client.use(middlewareObj as Middleware);
+		this.client.use(hooks as Middleware);
+		registration.native = {
+			hooks: hooks as Middleware,
+			clients: [this.client],
+		};
 
 		return this;
+	}
+
+	/**
+	 * The registrations of one name, oldest first. A subclass can change
+	 * `middlewares` on its own: what no longer matches it is forgotten.
+	 */
+	private registrationsNamed(name: string): Registration<this, Paths>[] {
+		const named = this.middlewareRegistrations.filter(
+			(registration) => registration.descriptor.name === name,
+		);
+		const latest = named[named.length - 1];
+
+		if (!latest || latest.descriptor === this.middlewares.get(name)) {
+			return named;
+		}
+
+		this.middlewareRegistrations = this.middlewareRegistrations.filter(
+			(registration) => registration.descriptor.name !== name,
+		);
+		return [];
+	}
+
+	/** Every registration that `middlewares` still knows about, oldest first. */
+	private liveRegistrations(): Registration<this, Paths>[] {
+		const live = new Set(
+			[...this.middlewares.keys()].flatMap((name) =>
+				this.registrationsNamed(name),
+			),
+		);
+		return this.middlewareRegistrations.filter((registration) =>
+			live.has(registration),
+		);
+	}
+
+	/** Every middleware registered under one name, oldest first. */
+	private descriptorsNamed(name: string): StoredMiddleware<this>[] {
+		const named = this.registrationsNamed(name);
+		if (named.length) {
+			return named.map((registration) => registration.descriptor);
+		}
+
+		// Set on the registry directly, without `use()`.
+		const stored = this.middlewares.get(name);
+		return stored ? [stored] : [];
+	}
+
+	/** Forgets a registration and removes its hooks from openapi-fetch. */
+	private dropRegistration(registration: Registration<this, Paths>): void {
+		const { native } = registration;
+		if (native) {
+			for (const client of native.clients) client.eject(native.hooks);
+		}
+
+		this.middlewareRegistrations = this.middlewareRegistrations.filter(
+			(other) => other !== registration,
+		);
 	}
 
 	/**
 	 * Removes a previously registered middleware by name.
 	 *
 	 * For native openapi-fetch hooks the middleware is also ejected from
-	 * the underlying client.
+	 * the underlying client. Every type registered under the name is removed.
+	 * Shorthand callbacks and middlewares created without a name share the name
+	 * of their type: only the latest one is removed, so call `eject` again for
+	 * the one before.
 	 *
 	 * @param name - The name the middleware was registered with.
 	 * @returns `this` for chaining.
@@ -307,19 +576,24 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	 * ```
 	 */
 	eject<N extends string>(name: N): this {
-		const middleware = this.middlewares.get(name);
-		if (!middleware) return this;
+		if (!this.middlewares.has(name)) return this;
 
-		this.middlewares.delete(name);
-
-		if (!OpenApiClient.INTERNAL_MIDDLEWARES.includes(middleware.type)) {
-			return this;
+		const named = this.registrationsNamed(name);
+		const latest = named[named.length - 1];
+		const removed =
+			latest && UNNAMED in latest.descriptor
+				? [latest]
+				: named.filter(({ descriptor }) => !(UNNAMED in descriptor));
+		for (const registration of removed) {
+			this.dropRegistration(registration);
 		}
 
-		const middlewareObj = {
-			[middleware.type]: middleware.middleware,
-		} satisfies Partial<Middleware>;
-		this.client.eject(middlewareObj as Middleware);
+		const previous = named.filter((other) => !removed.includes(other)).pop();
+		if (previous) {
+			this.middlewares.set(name, previous.descriptor);
+		} else {
+			this.middlewares.delete(name);
+		}
 
 		return this;
 	}
@@ -350,11 +624,13 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 			return this.use(middleware);
 		}
 
-		return this.use({
+		const descriptor = {
 			name: "onError",
-			type: "onError",
-			middleware: this.addClientToMiddleware(middleware),
-		});
+			type: "onError" as const,
+			middleware,
+			[UNNAMED]: true,
+		};
+		return this.use(descriptor);
 	}
 
 	/**
@@ -383,11 +659,13 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 			return this.use(middleware);
 		}
 
-		return this.use({
+		const descriptor = {
 			name: "onRequest",
-			type: "onRequest",
-			middleware: this.addClientToMiddleware(middleware),
-		});
+			type: "onRequest" as const,
+			middleware,
+			[UNNAMED]: true,
+		};
+		return this.use(descriptor);
 	}
 
 	/**
@@ -416,11 +694,13 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 			return this.use(middleware);
 		}
 
-		return this.use({
+		const descriptor = {
 			name: "onResponse",
-			type: "onResponse",
-			middleware: this.addClientToMiddleware(middleware),
-		});
+			type: "onResponse" as const,
+			middleware,
+			[UNNAMED]: true,
+		};
+		return this.use(descriptor);
 	}
 
 	/**
@@ -453,20 +733,22 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 			return await middleware.middleware(p);
 		},
 	): Promise<this> {
-		for (const middleware of this.middlewares.values()) {
-			if (middleware.type !== type) continue;
+		for (const name of this.middlewares.keys()) {
+			for (const middleware of this.descriptorsNamed(name)) {
+				if (middleware.type !== type) continue;
 
-			const options = {
-				...params,
-				client: this,
-			} satisfies CustomMiddlewareCallbackParams<K, this>;
+				const options = {
+					...params,
+					client: this,
+				} satisfies CustomMiddlewareCallbackParams<K, this>;
 
-			try {
-				await executeCallback(
-					middleware as ClientMiddleware<K, string, this>,
-					options,
-				);
-			} catch {}
+				try {
+					await executeCallback(
+						middleware as ClientMiddleware<K, string, this>,
+						options,
+					);
+				} catch {}
+			}
 		}
 
 		return this;
@@ -499,19 +781,20 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 			return this.use(middleware);
 		}
 
-		return this.use({
+		const descriptor = {
 			name: "onResponseError",
-			type: "onResponseError",
+			type: "onResponseError" as const,
 			middleware,
-		});
+			[UNNAMED]: true,
+		};
+		return this.use(descriptor);
 	}
 
 	/**
 	 * Unwraps an openapi-fetch call, returning the `data` on success or
 	 * throwing a structured {@link Error} on failure.
 	 *
-	 * - `2xx` with a body: returns `data`.
-	 * - `204 No Content`: returns `undefined`.
+	 * - `2xx`: returns `data`, whatever its value (`undefined` without a body).
 	 * - Any other status: builds an error via {@link createApiError},
 	 *   fires `onResponseError` middlewares, and throws.
 	 *
@@ -523,37 +806,67 @@ export class OpenApiClient<Paths extends OpenApiPaths> {
 	protected async wrapFetchCall<R extends ClientMethodReturn>(
 		promise: Promise<R>,
 	): Promise<Prettify<ReturnTypeFromClientMethod<R>>> {
+		type Data = Prettify<ReturnTypeFromClientMethod<R>>;
 		const res = await promise;
+		const { response } = res;
 
-		if (res.data) {
-			return res.data;
+		if (res.data || (response.ok && res.error === undefined)) {
+			// SAFETY: on success openapi-fetch puts the body that `R` describes in
+			// `data`; `ClientMethodReturn` cannot express that type.
+			return res.data as unknown as Data;
 		}
-
 		// Gestisce 204 No Content (response senza body)
-		if (res.response.status === 204) {
-			return undefined;
+		if (response.status === 204) {
+			// SAFETY: a 204 has no body, and its declared type says so.
+			return undefined as unknown as Data;
 		}
 
-		if (!res.error?.message) {
-			const error = this.createApiError(res.response.status, {
-				cause: res.response,
-				code: "UNKNOWN",
-			});
-
-			this.executeMiddlewaresOfType("onResponseError", {
-				response: res.response,
-				error,
-			});
-
-			throw error;
+		const error = this.createApiError(
+			response.status,
+			res.error?.message
+				? res.error
+				: isProblemDetails(res.error, response)
+					? { ...res.error, cause: response }
+					: { cause: response, code: "UNKNOWN" },
+		);
+		if (error instanceof ApiError && !error.response) {
+			Object.assign(error, { response });
 		}
 
-		const error = this.createApiError(res.response.status, res.error);
-		this.executeMiddlewaresOfType("onResponseError", {
-			response: res.response,
-			error,
-		});
+		this.executeMiddlewaresOfType("onResponseError", { response, error });
 
 		throw error;
+	}
+
+	/**
+	 * Like {@link wrapFetchCall}, but returns the failure instead of throwing it.
+	 * It runs through `wrapFetchCall`, so errors are built by
+	 * {@link createApiError} and `onResponseError` middlewares fire.
+	 *
+	 * @param promise - The pending openapi-fetch call.
+	 * @returns `{ ok: true, data, response }` or `{ ok: false, error }`. Network
+	 *   failures are returned too.
+	 *
+	 * @example
+	 * ```ts
+	 * const result = await this.safeFetchCall(this.client.GET("/users"));
+	 * if (!result.ok) return [];
+	 * return result.data;
+	 * ```
+	 */
+	protected async safeFetchCall<R extends ClientMethodReturn>(
+		promise: Promise<R>,
+	): Promise<SafeFetchResult<Prettify<ReturnTypeFromClientMethod<R>>>> {
+		try {
+			const res = await promise;
+			const data = await this.wrapFetchCall(Promise.resolve(res));
+			return { ok: true, data, response: res.response };
+		} catch (thrown) {
+			const error =
+				thrown instanceof Error
+					? thrown
+					: new Error(String(thrown), { cause: thrown });
+			return { ok: false, error };
+		}
 	}
 }
