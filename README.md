@@ -11,6 +11,8 @@ A monorepo of TypeScript support packages for padosoft projects: shared configur
 | [`@padosoft/react`](packages/react) | [![npm](https://img.shields.io/npm/v/@padosoft/react)](https://www.npmjs.com/package/@padosoft/react) | React hooks and HOC utilities (`useConfig`, `composeHOCs`, …) |
 | [`@padosoft/logger`](packages/logger) | [![npm](https://img.shields.io/npm/v/@padosoft/logger)](https://www.npmjs.com/package/@padosoft/logger) | Modular logger with transports, plugins, and framework adapters |
 | [`@padosoft/cf-workers`](packages/cf-workers) | [![npm](https://img.shields.io/npm/v/@padosoft/cf-workers)](https://www.npmjs.com/package/@padosoft/cf-workers) | Cloudflare Worker helpers: tokens, client IP, cache rules, bot signals, stale-while-revalidate over KV, configuration vars, query string rules |
+| [`@padosoft/openapi`](packages/openapi) | Not published yet | Define an API once: typed server, client, OpenAPI document, mocks and agent tools |
+| [`@padosoft/openapi-cli`](packages/openapi-cli) | Not published yet | The `openapi` command: scaffold, generate and check |
 | [`@padosoft/openapi-client`](packages/openapi-client) | [![npm](https://img.shields.io/npm/v/@padosoft/openapi-client)](https://www.npmjs.com/package/@padosoft/openapi-client) | Typed base client for openapi-fetch with middleware support |
 | [`@padosoft/zod-to-openapi-client`](packages/zod-to-openapi-client) | [![npm](https://img.shields.io/npm/v/@padosoft/zod-to-openapi-client)](https://www.npmjs.com/package/@padosoft/zod-to-openapi-client) | Convert zod-to-openapi route collections into typed openapi-fetch Paths |
 

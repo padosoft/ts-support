@@ -38,6 +38,8 @@ Non usare `as any`. Le uniche eccezioni approvate sono cast strutturali esplicit
 |---------|-------------|
 | `packages/utilities` | Utility generiche, zero dipendenze (tranne zod) |
 | `packages/react` | React hooks e HOC utilities, peer dep `react >= 18` |
+| `packages/openapi` | Definizione di API in TypeScript, con server, client, documento OpenAPI, MCP e mock (privato) |
+| `packages/openapi-cli` | Comando `openapi`: scaffold, generazione e controlli (privato) |
 | `packages/openapi-client` | `OpenApiClient<Paths>` wrapper per openapi-fetch |
 | `packages/zod-to-openapi-client` | Conversione zod-to-openapi route collections in Paths types |
 | `packages/logger` | Logger con adattatori (Expo, OTel, ecc.) |
