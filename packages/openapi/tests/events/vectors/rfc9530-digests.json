@@ -1,0 +1,9 @@
+{
+  "source": "RFC 9530, appendix B and D",
+  "cases": [
+    { "name": "Appendix D, sha-256", "content": "{\"hello\": \"world\"}", "algorithm": "sha-256", "contentDigest": "sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:" },
+    { "name": "Appendix D, sha-512", "content": "{\"hello\": \"world\"}", "algorithm": "sha-512", "contentDigest": "sha-512=:WZDPaVn/7XgHaAy8pmojAkGWoRx2UFChF41A2svX+TaPm+AbwAgBWnrIiYllu7BNNyealdVLvRwEmTHWXvJwew==:" },
+    { "name": "Appendix B, sha-256, content ends in LF", "content": "{\"hello\": \"world\"}\n", "algorithm": "sha-256", "contentDigest": "sha-256=:RK/0qy18MlBSVnWgjwz6lZEWjP/lF5HF9bvEF8FabDg=:" },
+    { "name": "Appendix B.3, sha-256 of bytes 10-18", "content": "\"world\"}\n", "algorithm": "sha-256", "contentDigest": "sha-256=:jjcgBDWNAtbYUXI37CVG3gRuGOAjaaDRGpIUFsdyepQ=:" }
+  ]
+}

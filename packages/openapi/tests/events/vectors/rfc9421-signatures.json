@@ -1,0 +1,31 @@
+{
+  "source": "RFC 9421, appendix B.1.4, B.1.5, B.2, B.2.5, B.2.6 and B.4",
+  "keys": {
+    "test-key-ed25519": { "kty": "OKP", "crv": "Ed25519", "kid": "test-key-ed25519", "d": "n4Ni-HpISpVObnQMW0wOhCKROaIKqKtW_2ZYb2p9KcU", "x": "JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D0bs" },
+    "test-shared-secret": { "kty": "oct", "kid": "test-shared-secret", "base64": "uzvJfB4u3N0Jy4T7NZ75MDVcr8zSTInedJtkgcu46YW4XByzNJjxBdtjUkdJPBtbmHhIDi6pcl8jsasjlTMtDQ==" }
+  },
+  "cases": [
+    {
+      "name": "B.2.5 hmac-sha256 over test-request",
+      "keyid": "test-shared-secret", "alg": "hmac-sha256", "valid": true,
+      "request": { "method": "POST", "targetUri": "https://example.com/foo?param=Value&Pet=dog", "headers": { "Date": "Tue, 20 Apr 2021 02:07:55 GMT", "Content-Type": "application/json" } },
+      "signatureInput": "sig-b25=(\"date\" \"@authority\" \"content-type\");created=1618884473;keyid=\"test-shared-secret\"",
+      "signature": "sig-b25=:pxcQw6G3AjtMBQjwo8XzkZf/bws5LelbaMk5rGIGtE8=:",
+      "signatureBase": "\"date\": Tue, 20 Apr 2021 02:07:55 GMT\n\"@authority\": example.com\n\"content-type\": application/json\n\"@signature-params\": (\"date\" \"@authority\" \"content-type\");created=1618884473;keyid=\"test-shared-secret\""
+    },
+    {
+      "name": "B.2.6 ed25519 over test-request",
+      "keyid": "test-key-ed25519", "alg": "ed25519", "valid": true,
+      "request": { "method": "POST", "targetUri": "https://example.com/foo?param=Value&Pet=dog", "headers": { "Date": "Tue, 20 Apr 2021 02:07:55 GMT", "Content-Type": "application/json", "Content-Length": "18" } },
+      "signatureInput": "sig-b26=(\"date\" \"@method\" \"@path\" \"@authority\" \"content-type\" \"content-length\");created=1618884473;keyid=\"test-key-ed25519\"",
+      "signature": "sig-b26=:wqcAqbmYJ2ji2glfAMaRy4gruYYnx2nEFN2HN6jrnDnQCK1u02Gb04v9EDgwUPiu4A0w6vuQv5lIp5WPpBKRCw==:",
+      "signatureBase": "\"date\": Tue, 20 Apr 2021 02:07:55 GMT\n\"@method\": POST\n\"@path\": /foo\n\"@authority\": example.com\n\"content-type\": application/json\n\"content-length\": 18\n\"@signature-params\": (\"date\" \"@method\" \"@path\" \"@authority\" \"content-type\" \"content-length\");created=1618884473;keyid=\"test-key-ed25519\""
+    },
+    {"name": "B.4 original", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": true, "request": {"method": "GET", "targetUri": "https://example.org/demo?name1=Value1&Name2=value2", "headers": {"Date": "Fri, 15 Jul 2022 14:24:55 GMT", "Accept": ["application/json", "*/*"]}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"},
+    {"name": "B.4 added header and query parameter", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": true, "request": {"method": "GET", "targetUri": "https://example.org/demo?name1=Value1&Name2=value2&param=added", "headers": {"Date": "Fri, 15 Jul 2022 14:24:55 GMT", "Accept": ["application/json", "*/*"], "Accept-Language": "en-US,en;q=0.5"}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"},
+    {"name": "B.4 collapsed Accept, removed Date, added Referer", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": true, "request": {"method": "GET", "targetUri": "https://example.org/demo?name1=Value1&Name2=value2", "headers": {"Referer": "https://developer.example.org/demo", "Accept": "application/json, */*"}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"},
+    {"name": "B.4 reordered different fields", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": true, "request": {"method": "GET", "targetUri": "https://example.org/demo?name1=Value1&Name2=value2", "headers": {"Accept": ["application/json", "*/*"], "Date": "Fri, 15 Jul 2022 14:24:55 GMT"}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"},
+    {"name": "B.4 changed method and authority", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": false, "request": {"method": "POST", "targetUri": "https://example.com/demo?name1=Value1&Name2=value2", "headers": {"Date": "Fri, 15 Jul 2022 14:24:55 GMT", "Accept": ["application/json", "*/*"]}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"},
+    {"name": "B.4 swapped Accept fields", "keyid": "test-key-ed25519", "alg": "ed25519", "valid": false, "request": {"method": "GET", "targetUri": "https://example.org/demo?name1=Value1&Name2=value2", "headers": {"Date": "Fri, 15 Jul 2022 14:24:55 GMT", "Accept": ["*/*", "application/json"]}}, "signatureInput": "transform=(\"@method\" \"@path\" \"@authority\" \"accept\");created=1618884473;keyid=\"test-key-ed25519\"", "signature": "transform=:ZT1kooQsEHpZ0I1IjCqtQppOmIqlJPeo7DHR3SoMn0s5JZ1eRGS0A+vyYP9t/LXlh5QMFFQ6cpLt2m0pmj3NDA==:"}
+  ]
+}
