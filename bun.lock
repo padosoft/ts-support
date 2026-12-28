@@ -137,9 +137,9 @@
     },
     "packages/openapi-client": {
       "name": "@padosoft/openapi-client",
-      "version": "1.1.4",
+      "version": "1.2.0",
       "dependencies": {
-        "@padosoft/utilities": "^1.15.0",
+        "@padosoft/utilities": "^1.16.0",
         "openapi-fetch": "^0.17.0",
         "openapi-typescript-helpers": "^0.1.0",
       },
@@ -170,7 +170,7 @@
     },
     "packages/utilities": {
       "name": "@padosoft/utilities",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "devDependencies": {
         "@padosoft/config": "workspace:^",
       },
