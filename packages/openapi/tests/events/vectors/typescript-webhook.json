@@ -1,0 +1,21 @@
+{
+	"source": "Signed by @padosoft/openapi (TypeScript) with the Ed25519 test key of RFC 9421 B.1.4",
+	"key": {
+		"kty": "OKP",
+		"crv": "Ed25519",
+		"kid": "test-key-ed25519",
+		"d": "n4Ni-HpISpVObnQMW0wOhCKROaIKqKtW_2ZYb2p9KcU",
+		"x": "JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D0bs"
+	},
+	"created": 1798365600,
+	"method": "POST",
+	"targetUri": "https://hooks.example.com/webhooks/typescript?tenant=42&b=2&a=%C3%A9",
+	"contentType": "application/cloudevents+json",
+	"body": "{\"specversion\":\"1.0\",\"id\":\"0199f3a2-8f1c-7cc1-b0a4-2f8f6d1f7a10\",\"source\":\"urn:example:product:notes\",\"type\":\"com.example.release.published.v2\",\"subject\":\"monthly-closing\",\"time\":\"2026-12-27T10:00:00Z\",\"datacontenttype\":\"application/json\",\"dataschema\":\"https://docs.example/schemas/release-published.v2.json\",\"correlationid\":\"0199f3a2-8f1c-7cc1-b0a4-2f8f6d1f7a11\",\"causationid\":\"0199f39f-11aa-7e0b-a1f2-90b5c1f0a001\",\"hopcount\":2,\"data\":{\"highlights\":[\"naïve café\",\"日本 🚀\",\"quote \\\" and \\\\ backslash\"],\"meta\":{},\"title\":\"Line one\\nline two\",\"version\":\"4.2.0\"}}",
+	"headers": {
+		"Content-Type": "application/cloudevents+json",
+		"Content-Digest": "sha-256=:xonZs4w9zDpt7RzqANF81o+EHdIUouhD8ma5zFsP+po=:",
+		"Signature-Input": "sig1=(\"@method\" \"@target-uri\" \"content-type\" \"content-digest\");created=1798365600;keyid=\"test-key-ed25519\";alg=\"ed25519\";tag=\"padosoft-webhook\"",
+		"Signature": "sig1=:Y1HXnjhUhnqd+qpi8goyY2uh1p3ilgRcFf+dBymqGGTBpVIHM9tHv1wNXOwOdDi2ZSlynaNVaMEuuwLsxDiZBg==:"
+	}
+}

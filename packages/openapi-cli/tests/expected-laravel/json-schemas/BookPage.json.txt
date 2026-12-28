@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://openapi.invalid/library/BookPage.json",
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "$ref": "Book.json"
+            }
+        },
+        "next_cursor": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "items",
+        "next_cursor"
+    ],
+    "additionalProperties": false
+}

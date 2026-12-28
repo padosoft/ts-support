@@ -1,0 +1,12 @@
+{
+	// Tests export definitions without written types, which `isolatedDeclarations` refuses.
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"declaration": false,
+		"isolatedDeclarations": false,
+		"skipLibCheck": true
+	},
+	"include": ["../src", "."],
+	"exclude": ["generated"]
+}

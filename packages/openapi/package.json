@@ -1,0 +1,143 @@
+{
+	"name": "@padosoft/openapi",
+	"description": "Define an HTTP API once as typed data, and get a typed server, client, OpenAPI document, mocks and agent tools from it",
+	"keywords": [
+		"openapi",
+		"api",
+		"standard-schema",
+		"typescript",
+		"mcp",
+		"padosoft"
+	],
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"types": "./dist/index.d.mts",
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"repository": {
+		"url": "git+https://github.com/padosoft/ts-support.git"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"ts:check": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json"
+	},
+	"dependencies": {
+		"@standard-schema/spec": "^1.1.0"
+	},
+	"devDependencies": {
+		"@modelcontextprotocol/client": "^2.6.0",
+		"@modelcontextprotocol/server": "^2.6.0",
+		"@padosoft/config": "workspace:^",
+		"@valibot/to-json-schema": "^1.8.1",
+		"hono": "^5.0.5",
+		"miniflare": "^5.20261217.1",
+		"playwright-core": "^1.66.1",
+		"valibot": "^1.6.0",
+		"zod": "catalog:"
+	},
+	"peerDependencies": {
+		"@modelcontextprotocol/server": "^2.6.0",
+		"@tanstack/react-query": "^5.0.0",
+		"hono": "^5.0.5",
+		"zod": "^4.6.7"
+	},
+	"peerDependenciesMeta": {
+		"@modelcontextprotocol/server": {
+			"optional": true
+		},
+		"@tanstack/react-query": {
+			"optional": true
+		},
+		"hono": {
+			"optional": true
+		},
+		"zod": {
+			"optional": true
+		}
+	},
+	"exports": {
+		".": {
+			"default": "./dist/index.mjs",
+			"types": "./dist/index.d.mts"
+		},
+		"./client": {
+			"default": "./dist/client/index.mjs",
+			"types": "./dist/client/index.d.mts"
+		},
+		"./client/fetch": {
+			"default": "./dist/client/fetch/index.mjs",
+			"types": "./dist/client/fetch/index.d.mts"
+		},
+		"./client/infinite": {
+			"default": "./dist/client/infinite.mjs",
+			"types": "./dist/client/infinite.d.mts"
+		},
+		"./client/operations": {
+			"default": "./dist/client/operations.mjs",
+			"types": "./dist/client/operations.d.mts"
+		},
+		"./client/pages": {
+			"default": "./dist/client/pages.mjs",
+			"types": "./dist/client/pages.d.mts"
+		},
+		"./client/react-native": {
+			"default": "./dist/client/react-native.mjs",
+			"types": "./dist/client/react-native.d.mts"
+		},
+		"./client/streams": {
+			"default": "./dist/client/streams.mjs",
+			"types": "./dist/client/streams.d.mts"
+		},
+		"./client/validation": {
+			"default": "./dist/client/validation.mjs",
+			"types": "./dist/client/validation.d.mts"
+		},
+		"./document": {
+			"default": "./dist/document/index.mjs",
+			"types": "./dist/document/index.d.mts"
+		},
+		"./events": {
+			"default": "./dist/events/index.mjs",
+			"types": "./dist/events/index.d.mts"
+		},
+		"./internal": {
+			"default": "./dist/internal.mjs",
+			"types": "./dist/internal.d.mts"
+		},
+		"./mcp": {
+			"default": "./dist/mcp/index.mjs",
+			"types": "./dist/mcp/index.d.mts"
+		},
+		"./mock": {
+			"default": "./dist/mock/index.mjs",
+			"types": "./dist/mock/index.d.mts"
+		},
+		"./model": {
+			"default": "./dist/model/index.mjs",
+			"types": "./dist/model/index.d.mts"
+		},
+		"./server": {
+			"default": "./dist/server/index.mjs",
+			"types": "./dist/server/index.d.mts"
+		},
+		"./server/hono": {
+			"default": "./dist/server/hono.mjs",
+			"types": "./dist/server/hono.d.mts"
+		},
+		"./validation": {
+			"default": "./dist/validation/index.mjs",
+			"types": "./dist/validation/index.d.mts"
+		},
+		"./validation/zod": {
+			"default": "./dist/validation/zod.mjs",
+			"types": "./dist/validation/zod.d.mts"
+		},
+		"./package.json": "./package.json"
+	}
+}

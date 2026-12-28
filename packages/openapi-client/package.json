@@ -24,10 +24,12 @@
 	},
 	"scripts": {
 		"build": "tsdown",
-		"ts:check": "tsc --noEmit"
+		"ts:check": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json",
+		"test": "bun test"
 	},
 	"devDependencies": {
-		"@padosoft/config": "workspace:^"
+		"@padosoft/config": "workspace:^",
+		"@padosoft/openapi": "workspace:^"
 	},
 	"dependencies": {
 		"@padosoft/utilities": "^1.15.0",
@@ -38,6 +40,10 @@
 		".": {
 			"default": "./dist/index.mjs",
 			"types": "./dist/index.d.mts"
+		},
+		"./fetch": {
+			"default": "./dist/fetch.mjs",
+			"types": "./dist/fetch.d.mts"
 		},
 		"./lib": {
 			"default": "./dist/lib/index.mjs",
@@ -50,6 +56,14 @@
 		"./lib/utils": {
 			"default": "./dist/lib/utils.mjs",
 			"types": "./dist/lib/utils.d.mts"
+		},
+		"./operations": {
+			"default": "./dist/operations.mjs",
+			"types": "./dist/operations.d.mts"
+		},
+		"./pages": {
+			"default": "./dist/pages.mjs",
+			"types": "./dist/pages.d.mts"
 		},
 		"./types": {
 			"default": "./dist/types/index.mjs",

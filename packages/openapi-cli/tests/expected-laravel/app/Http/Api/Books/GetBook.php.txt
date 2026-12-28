@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Books;
+
+use LogicException;
+use Padosoft\OpenApi\Http\RequestContext;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetBook\GetBookHandler;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetBook\GetBookInput;
+use Padosoft\OpenApi\Tests\Fixtures\Generated\Books\GetBook\GetBookReply;
+
+final class GetBook implements GetBookHandler
+{
+    public function handle(GetBookInput $input, RequestContext $context): GetBookReply
+    {
+        throw new LogicException('books.get is not implemented yet.');
+    }
+}

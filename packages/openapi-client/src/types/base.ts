@@ -1,4 +1,5 @@
-import type { Middleware } from "openapi-fetch";
+import type { FetchPolicy } from "@padosoft/openapi/client/fetch";
+import type { ClientOptions, Middleware } from "openapi-fetch";
 import type { HttpMethod } from "openapi-typescript-helpers";
 
 export interface OpenApiPaths
@@ -21,8 +22,7 @@ export interface FailedClientMethodReturn extends BaseClientMethodReturn {
 }
 
 export type ClientMethodReturn =
-	| SuccessfulClientMethodReturn
-	| FailedClientMethodReturn;
+	SuccessfulClientMethodReturn | FailedClientMethodReturn;
 
 export type ApiClientFunctionData<P extends SuccessfulClientMethodReturn> =
 	P["data"];
@@ -160,3 +160,40 @@ export type StoredMiddleware<C> = ClientMiddleware<
 	string,
 	C
 >;
+
+/**
+ * An error body. The named members are those of a Problem Details body
+ * (RFC 9457); any other member of the body is kept.
+ */
+export interface ProblemDetails {
+	type?: string;
+	title?: string;
+	status?: number;
+	detail?: string;
+	instance?: string;
+	[key: string]: unknown;
+}
+
+/** The result of `safeFetchCall`: the data of a successful call, or its error. */
+export type SafeFetchResult<T> =
+	| { ok: true; data: T; response: Response; error?: never }
+	| { ok: false; error: Error; data?: never; response?: never };
+
+/**
+ * The options of `OpenApiClient`: those of openapi-fetch, and policies around
+ * its `fetch`. All are off unless given. The policies come from
+ * `@padosoft/openapi-client/fetch`; the first one of this list is the outermost.
+ * A `fetch` of your own is inside all of them.
+ */
+export interface OpenApiClientOptions extends ClientOptions {
+	/** From `timeout()`. */
+	timeout?: FetchPolicy | undefined;
+	/** From `auth()`. */
+	auth?: FetchPolicy | undefined;
+	/** From `dedupe()`. */
+	dedupe?: FetchPolicy | undefined;
+	/** From `retry()`. */
+	retry?: FetchPolicy | undefined;
+	/** More policies, inside the four above: they see every attempt. */
+	policies?: readonly FetchPolicy[] | undefined;
+}

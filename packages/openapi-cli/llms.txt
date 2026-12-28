@@ -1,0 +1,29 @@
+# @padosoft/openapi-cli
+
+> The `openapi` command for an API made with @padosoft/openapi: creates endpoints, generates code, checks the definitions and finds breaking changes. Runs on Bun.
+
+## Rules
+
+- The definition is the source. Never edit generated files.
+- After a change: `openapi generate`, `openapi check`, `openapi diff`.
+- A finding has a `code`, `file`, `line`, `message` and `fix`. `openapi explain <code>` shows a wrong and a right example.
+- Ask a person before a breaking change, a new scope, making an endpoint public, showing a writing endpoint to agents, returning new personal data, or silencing a finding.
+
+## Commands
+
+- `openapi init --name <name> --case camelCase|snake_case --server hono|fetch --languages typescript[,php]`
+- `openapi new group <group>`, `openapi new endpoint <group> <name>` and `openapi new event <name> <type>`
+- `openapi generate`
+- `openapi check`
+- `openapi diff [--against <git ref or file>]`, `openapi diff --write-baseline`
+- `openapi explain <code>`
+- `openapi list [text]`
+- `openapi mock [--port 4790] [--host 127.0.0.1]`
+
+Every command takes `--json`. Exit codes: 0 fine (warnings allowed), 1 errors found, 2 could not run.
+
+## Docs
+
+- [README](README.md): configuration, findings, generators
+- [Add an endpoint](skills/add-endpoint/SKILL.md)
+- [Change an endpoint](skills/change-endpoint/SKILL.md)

@@ -1,0 +1,21 @@
+{
+    "source": "Signed by padosoft/laravel-openapi with the Ed25519 test key of RFC 9421 B.1.4",
+    "key": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "kid": "test-key-ed25519",
+        "d": "n4Ni-HpISpVObnQMW0wOhCKROaIKqKtW_2ZYb2p9KcU",
+        "x": "JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D0bs"
+    },
+    "created": 1798365600,
+    "method": "POST",
+    "targetUri": "https://hooks.example.com/webhooks/padosoft?tenant=42&b=2&a=1",
+    "contentType": "application/cloudevents+json",
+    "body": "{\"specversion\":\"1.0\",\"id\":\"0199f3a2-8f1c-7cc1-b0a4-2f8f6d1f7a10\",\"source\":\"urn:padosoft:product:timbratore\",\"type\":\"com.padosoft.editorial.release.published.v1\",\"subject\":\"monthly-closing\",\"time\":\"2026-12-27T10:00:00Z\",\"datacontenttype\":\"application/json\",\"hopcount\":0,\"data\":{\"version\":\"4.2.0\",\"title\":\"Chiusura mensile è pronta\",\"highlights\":[],\"meta\":{}}}",
+    "headers": {
+        "Content-Type": "application/cloudevents+json",
+        "Content-Digest": "sha-256=:4GMTEemW/F6LSdiwODPhbJibjWQNAMZRchqDaw3R51A=:",
+        "Signature-Input": "sig1=(\"@method\" \"@target-uri\" \"content-type\" \"content-digest\");created=1798365600;keyid=\"test-key-ed25519\";alg=\"ed25519\";tag=\"padosoft-webhook\"",
+        "Signature": "sig1=:nuVxoirHRmrsIDtqtApOxj99KHHuW8WbSrcgcVVBhrJZAQuCX8iRgrMt8aqSvWoN9ql4N0lf3v8OlpaO2QsoBg==:"
+    }
+}
