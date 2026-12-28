@@ -2,8 +2,6 @@
 
 The `openapi` command for an API made with [`@padosoft/openapi`](../openapi). Development only. It runs on [Bun](https://bun.sh).
 
-The package is not published yet.
-
 ## Start
 
 ```sh
