@@ -88,7 +88,7 @@
     },
     "packages/openapi": {
       "name": "@padosoft/openapi",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@standard-schema/spec": "^1.1.0",
       },
@@ -118,7 +118,7 @@
     },
     "packages/openapi-cli": {
       "name": "@padosoft/openapi-cli",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "bin": {
         "openapi": "./dist/bin.mjs",
       },
