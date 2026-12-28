@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/zod-to-openapi-client",
 	"description": "Converts zod-to-openapi route collections into typed Paths compatible with openapi-fetch and @padosoft/openapi-client",
+	"license": "MIT",
 	"keywords": [
 		"zod",
 		"openapi",

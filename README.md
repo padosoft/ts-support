@@ -51,3 +51,7 @@ bun run publish-packages
 ```
 
 Changeset bump levels: `patch` for bug fixes, `minor` for new features, `major` for breaking changes. See [CLAUDE.md](CLAUDE.md) for contribution rules.
+
+## License
+
+[MIT](LICENSE)

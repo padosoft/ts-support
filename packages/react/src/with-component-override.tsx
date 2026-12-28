@@ -1,10 +1,12 @@
 import { useComponentOverride } from "./use-component-override";
 
-function resolveDisplayName(component: React.ComponentType): string | undefined {
+function resolveDisplayName<P>(
+	component: React.ComponentType<P>,
+): string | undefined {
 	return (
 		component.displayName ??
 		// Access inner component for React.memo wrappers — memo stores the original on .type
-		(component as { type?: React.ComponentType }).type?.displayName ??
+		(component as { type?: React.ComponentType<P> }).type?.displayName ??
 		component.name
 	);
 }

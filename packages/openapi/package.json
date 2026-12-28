@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/openapi",
 	"description": "Define an HTTP API once as typed data, and get a typed server, client, OpenAPI document, mocks and agent tools from it",
+	"license": "MIT",
 	"keywords": [
 		"openapi",
 		"api",

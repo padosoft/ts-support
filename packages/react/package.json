@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/react",
 	"description": "React hooks and HOC utilities for padosoft projects, including useConfig and component composition helpers",
+	"license": "MIT",
 	"keywords": [
 		"react",
 		"hooks",

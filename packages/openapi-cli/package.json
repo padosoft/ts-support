@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/openapi-cli",
 	"description": "The openapi command: creates endpoint files, generates the client and checks an API made with @padosoft/openapi",
+	"license": "MIT",
 	"keywords": [
 		"openapi",
 		"cli",

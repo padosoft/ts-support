@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/logger",
 	"description": "Modular, transport-agnostic logger with plugins, batching, and adapters for Hono, Drizzle, Expo, and OpenTelemetry",
+	"license": "MIT",
 	"keywords": [
 		"logger",
 		"logging",
