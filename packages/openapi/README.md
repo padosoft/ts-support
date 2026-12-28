@@ -6,8 +6,6 @@ Define an HTTP API once. The server types, validation, client, OpenAPI document,
 - **No fixed server or runtime.** It uses only web `Request` and `Response`. The same tests run on Bun, Node, Cloudflare Workers and a browser.
 - **Small client.** Under 3 KB compressed, without any schema library. A test fails if it grows.
 
-The package is not published yet.
-
 ## Define
 
 ```ts
