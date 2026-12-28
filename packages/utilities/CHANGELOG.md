@@ -1,5 +1,11 @@
 # @padosoft/utilities
 
+## 1.16.0
+
+### Minor Changes
+
+- [#95](https://github.com/padosoft/ts-support/pull/95) [`f756e02`](https://github.com/padosoft/ts-support/commit/f756e0287f7b3099d8588a4e80bcc49a10dcd3da) Thanks [@47PADO47](https://github.com/47PADO47)! - New HTTP helpers in `@padosoft/utilities/lib/http`: `createFetch` (real timeout with abort, safe-method retry honouring `Retry-After`, RFC 9110), network error classification across React Native, expo/fetch and browsers, and RFC 9457 problem details (`toHttpError`).
+
 ## 1.15.0
 
 ### Minor Changes
@@ -17,7 +23,7 @@
 ### Minor Changes
 
 - [#77](https://github.com/padosoft/ts-support/pull/77) [`7e6df57`](https://github.com/padosoft/ts-support/commit/7e6df571fe59ae797504cb4bb9dac8668ee8a710) Thanks [@47PADO47](https://github.com/47PADO47)! - New `resolveModuleInterop` helper in `@padosoft/utilities/lib/module-interop`. It resolves the real API of a CommonJS module imported through an ESM interop layer, checking the namespace, `ns.default` and `ns.default.default` (bounded depth, cycle-safe) and returning the first level that exposes every required key as a function (or that satisfies a type guard). If no level matches it throws an `Error` naming the missing keys and the shapes it inspected.
-  
+
   Motivating incident: `@padosoft/apple-targets` 2.10.1 called `plist.parse` on a default import equal to the whole `module.exports` of `@expo/plist`, failing at runtime with `a.default.parse is not a function`. Use this helper instead of hand-written unwrapping.
 
 ## 1.12.0
@@ -121,7 +127,6 @@
 ### Minor Changes
 
 - [#32](https://github.com/padosoft/ts-support/pull/32) [`b8068c4`](https://github.com/padosoft/ts-support/commit/b8068c410a773cf4c732d9f812be6d347c81de49) Thanks [@47PADO47](https://github.com/47PADO47)! - Add `chalk` utility built on `node:util` `styleText`.
-
   - `@padosoft/utilities`: new `./lib/chalk` subpath export — a chainable, proxy-based `chalk` instance backed by Node's native `styleText` (auto-respects `NO_COLOR`/`FORCE_COLOR`)
   - `@padosoft/logger`: console transport colors now use `chalk` instead of raw ANSI escape codes
   - `@padosoft/cli`: CLI output (skip/write/create/error) is now colorized via `chalk`

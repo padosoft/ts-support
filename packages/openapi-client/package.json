@@ -10,7 +10,7 @@
 		"http-client",
 		"padosoft"
 	],
-	"version": "1.1.4",
+	"version": "1.2.0",
 	"type": "module",
 	"types": "./dist/index.d.mts",
 	"files": [
@@ -33,7 +33,7 @@
 		"@padosoft/openapi": "workspace:^"
 	},
 	"dependencies": {
-		"@padosoft/utilities": "^1.15.0",
+		"@padosoft/utilities": "^1.16.0",
 		"openapi-fetch": "^0.17.0",
 		"openapi-typescript-helpers": "^0.1.0"
 	},
