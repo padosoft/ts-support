@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/openapi-client",
 	"description": "Typed base client for openapi-fetch with middleware support, error handling, and a clean extension model",
+	"license": "MIT",
 	"keywords": [
 		"openapi",
 		"openapi-fetch",

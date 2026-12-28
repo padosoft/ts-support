@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/utilities",
 	"description": "Zero-dependency TypeScript utilities: typed query helpers, Configuration store, Zod utilities, and general-purpose type helpers",
+	"license": "MIT",
 	"keywords": [
 		"utilities",
 		"typescript",

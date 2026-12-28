@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/cli",
 	"description": "CLI for scaffolding packages, components, hooks, and changesets in @padosoft monorepos",
+	"license": "MIT",
 	"keywords": [
 		"cli",
 		"scaffold",

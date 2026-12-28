@@ -1,6 +1,7 @@
 {
 	"name": "@padosoft/cf-workers",
 	"description": "Small helpers for Cloudflare Workers: tokens, client IP, headers, background work, cache rules, bot signals, stale-while-revalidate over KV, configuration vars and query string rules",
+	"license": "MIT",
 	"keywords": [
 		"cloudflare",
 		"workers",
